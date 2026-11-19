@@ -1,0 +1,960 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AFAR Appendix E, F &amp; G — new forms</title><link rel="stylesheet" href="http://localhost/com-erp/public/css/app.css"><style>body{padding:24px;} h2{font-size:15px; margin:28px 0 10px; color:#0f2c52; letter-spacing:.06em; text-transform:uppercase;} .stack{display:block;}</style></head><body><h1 style="font-size:20px; color:#0f2c52;">AFAR Appendix E, F &amp; G — newly built entry forms</h1><p class="muted" style="max-width:900px;">Appendices E, F and G previously had <strong>no entry form at all</strong> — the controller required <code>rd_eval_0..9</code> / <code>rd_peer_eval_0..9</code> which no screen rendered, so new submissions could never be saved. All three are now built to the official 2025-26 worksheets, prefilled with representative data.</p><h2>Module 10 — Appendix E</h2><div class="card form-card">
+    <h4 class="form-card-title">Appendix E: Self-Evaluation</h4>
+    <p class="muted form-card-desc">Completed by the faculty member and submitted to the Chairperson of the Department together with the AFAR.</p>
+
+    <div class="appendix-section">
+        <div class="row">
+                        <div class="col">
+                <label>Name of faculty</label>
+                <input type="text" value="Misbahuddin Rafeeq" disabled>
+            </div>
+                        <div class="col">
+                <label>College and Department</label>
+                <input type="text" value="Basic Sciences" disabled>
+            </div>
+                        <div class="col">
+                <label>Academic Year</label>
+                <input type="text" value="2025-2026" disabled>
+            </div>
+                        <div class="col">
+                <label>Name of Chairperson</label>
+                <input type="text" name="rd_chairperson"
+                       value="Dr. Department Chairperson"
+                       placeholder="Full name" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="appendix-section">
+        <p class="muted" style="margin:0 0 6px; font-size:12px;">
+            Please read each of the statements below and write the numerical rating in the appropriate box.
+        </p>
+        <div class="rf-scale">
+            <strong>Rating Scale:</strong>
+            <span>5 &ndash; Excellent</span><span>4 &ndash; Very Good</span><span>3 &ndash; Good</span>
+            <span>2 &ndash; Fair</span><span>1 &ndash; Poor</span>
+        </div>
+
+        <table class="rf-table">
+            <thead>
+                <tr>
+                    <th class="rf-num">#</th>
+                    <th>Assessment Elements</th>
+                    <th>5</th><th>4</th><th>3</th><th>2</th><th>1</th>
+                </tr>
+            </thead>
+            <tbody>
+                                <tr>
+                    <td class="rf-num">1</td>
+                    <td class="rf-label">Personality and Confidence</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_0"
+                               value="5" checked                               required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_0"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_0"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_0"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_0"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">2</td>
+                    <td class="rf-label">Relationship with students</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_1"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_1"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_1"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_1"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_1"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">3</td>
+                    <td class="rf-label">Relationship with seniors, colleagues and subordinates</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_2"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_2"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_2"
+                               value="3" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_2"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_2"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">4</td>
+                    <td class="rf-label">Willingness to accept advice, guidance and instructions</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_3"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_3"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_3"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_3"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_3"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">5</td>
+                    <td class="rf-label">Flexible and adaptable to change</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_4"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_4"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_4"
+                               value="3" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_4"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_4"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">6</td>
+                    <td class="rf-label">Leadership qualities</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_5"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_5"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_5"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_5"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_5"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">7</td>
+                    <td class="rf-label">Ability to work independently</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_6"
+                               value="5" checked                               required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_6"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_6"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_6"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_6"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">8</td>
+                    <td class="rf-label">Ability to work in team</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_7"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_7"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_7"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_7"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_7"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">9</td>
+                    <td class="rf-label">Participation in university and college activities</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_8"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_8"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_8"
+                               value="3" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_8"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_8"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">10</td>
+                    <td class="rf-label">Pursuance of opportunities for personal development</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_9"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_9"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_9"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_9"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_eval_9"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                            </tbody>
+        </table>
+
+        <div class="scoring-final">
+            <span class="scoring-final-label">Mean Rating (auto-calculated)</span>
+            <span class="scoring-final-value" id="rfMean">&mdash;</span>
+        </div>
+        <p class="muted" id="rfHint" style="margin:6px 0 0; font-size:11px;">Rate all 10 elements to complete this appendix.</p>
+    </div>
+
+    <div class="appendix-section">
+        <label>Comment</label>
+        <textarea name="rd_comment" rows="4"
+                  placeholder="Comments — required if the mean rating is 5"
+        >All elements met; see portfolio.</textarea>
+    </div>
+
+    <div class="appendix-section">
+        <div class="row">
+            <div class="col">
+                <label>Signature</label>
+                <input type="text" name="rd_signature"
+                       value="Dr. Department Chairperson"
+                       placeholder="Typed full name">
+            </div>
+            <div class="col">
+                <label>Date</label>
+                <input type="date" name="rd_date"
+                       value="2026-05-01">
+            </div>
+        </div>
+    </div>
+
+    <div class="appendix-notes" style="margin-top:16px;">
+        <span><strong>NOTES:</strong></span>
+                <span><strong>1)</strong> The self-evaluation has to be completed by each faculty and submitted to the Chairperson of the Department along with the Annual Faculty Activity Report (AFAR).</span>
+                <span><strong>2)</strong> In case the mean rating is 5 it has to be justified by the faculty in his/her comments.</span>
+            </div>
+</div>
+
+<script>
+(function () {
+    var field = "rd_eval_";
+    var total = 0, rated = 0;
+    function recalc() {
+        total = 0; rated = 0;
+        for (var i = 0; i < 10; i++) {
+            var checked = document.querySelector('input[name="' + field + i + '"]:checked');
+            if (checked) { total += parseInt(checked.value, 10); rated++; }
+        }
+        var mean = document.getElementById('rfMean');
+        var hint = document.getElementById('rfHint');
+        if (mean) mean.textContent = rated ? (total / rated).toFixed(2) + ' / 5' : '—';
+        if (hint) {
+            hint.textContent = rated === 10
+                ? 'All 10 elements rated.'
+                : 'Rate all 10 elements to complete this appendix (' + rated + '/10 done).';
+        }
+    }
+    document.addEventListener('change', function (e) {
+        if (e.target.name && e.target.name.indexOf(field) === 0) recalc();
+    });
+    recalc();
+})();
+</script>
+<h2>Module 11 — Appendix F</h2><div class="card form-card">
+    <h4 class="form-card-title">Appendix F: Peer Review Form</h4>
+    <p class="muted form-card-desc">Completed by the peer reviewer and submitted directly to the Chairperson of the Department, without disclosing it to the concerned faculty.</p>
+
+    <div class="appendix-section">
+        <div class="row">
+                        <div class="col">
+                <label>Name of faculty</label>
+                <input type="text" value="Misbahuddin Rafeeq" disabled>
+            </div>
+                        <div class="col">
+                <label>College and Department</label>
+                <input type="text" value="Research and Community Health" disabled>
+            </div>
+                        <div class="col">
+                <label>Academic Year</label>
+                <input type="text" value="2025-2026" disabled>
+            </div>
+                        <div class="col">
+                <label>Peer Reviewer</label>
+                <input type="text" name="rd_peer_reviewer"
+                       value="Prof. Peer Reviewer"
+                       placeholder="Full name" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="appendix-section">
+        <p class="muted" style="margin:0 0 6px; font-size:12px;">
+            Please read each of the statements below and write the numerical rating in the appropriate box.
+        </p>
+        <div class="rf-scale">
+            <strong>Rating Scale:</strong>
+            <span>5 &ndash; Excellent</span><span>4 &ndash; Very Good</span><span>3 &ndash; Good</span>
+            <span>2 &ndash; Fair</span><span>1 &ndash; Poor</span>
+        </div>
+
+        <table class="rf-table">
+            <thead>
+                <tr>
+                    <th class="rf-num">#</th>
+                    <th>Assessment Elements</th>
+                    <th>5</th><th>4</th><th>3</th><th>2</th><th>1</th>
+                </tr>
+            </thead>
+            <tbody>
+                                <tr>
+                    <td class="rf-num">1</td>
+                    <td class="rf-label">Personality and Confidence</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_0"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_0"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_0"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_0"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_0"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">2</td>
+                    <td class="rf-label">Relationship with students</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_1"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_1"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_1"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_1"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_1"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">3</td>
+                    <td class="rf-label">Relationship with seniors, colleagues and subordinates</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_2"
+                               value="5" checked                               required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_2"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_2"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_2"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_2"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">4</td>
+                    <td class="rf-label">Willingness to accept advice, guidance and instructions</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_3"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_3"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_3"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_3"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_3"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">5</td>
+                    <td class="rf-label">Flexible and adaptable to change</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_4"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_4"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_4"
+                               value="3" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_4"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_4"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">6</td>
+                    <td class="rf-label">Leadership qualities</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_5"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_5"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_5"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_5"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_5"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">7</td>
+                    <td class="rf-label">Ability to work independently</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_6"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_6"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_6"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_6"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_6"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">8</td>
+                    <td class="rf-label">Ability to work in team</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_7"
+                               value="5" checked                               required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_7"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_7"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_7"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_7"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">9</td>
+                    <td class="rf-label">Participation in university and college activities</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_8"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_8"
+                               value="4" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_8"
+                               value="3"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_8"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_8"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                                <tr>
+                    <td class="rf-num">10</td>
+                    <td class="rf-label">Pursuance of opportunities for personal development</td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_9"
+                               value="5"                                required>
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_9"
+                               value="4"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_9"
+                               value="3" checked                               >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_9"
+                               value="2"                                >
+                    </td>
+                                        <td class="rf-cell">
+                        <input type="radio" name="rd_peer_eval_9"
+                               value="1"                                >
+                    </td>
+                                    </tr>
+                            </tbody>
+        </table>
+
+        <div class="scoring-final">
+            <span class="scoring-final-label">Mean Rating (auto-calculated)</span>
+            <span class="scoring-final-value" id="rfMean">&mdash;</span>
+        </div>
+        <p class="muted" id="rfHint" style="margin:6px 0 0; font-size:11px;">Rate all 10 elements to complete this appendix.</p>
+    </div>
+
+    <div class="appendix-section">
+        <label>Reviewer's Comment</label>
+        <textarea name="rd_peer_comment" rows="4"
+                  placeholder="Comments"
+        >Consistently strong teaching and collegiality.</textarea>
+    </div>
+
+    <div class="appendix-section">
+        <div class="row">
+            <div class="col">
+                <label>Reviewer's Signature</label>
+                <input type="text" name="rd_peer_signature"
+                       value="Prof. Peer Reviewer"
+                       placeholder="Typed full name">
+            </div>
+            <div class="col">
+                <label>Date</label>
+                <input type="date" name="rd_peer_date"
+                       value="2026-05-03">
+            </div>
+        </div>
+    </div>
+
+    <div class="appendix-notes" style="margin-top:16px;">
+        <span><strong>NOTES:</strong></span>
+                <span><strong>1)</strong> The peer reviewer will submit the completed &quot;Peer Review Form&quot; to the Chairperson of the Department directly without disclosing it to the concerned faculty.</span>
+                <span><strong>2)</strong> In case the mean rating is 5 it has to be justified by the peer reviewer in his/her comments.</span>
+            </div>
+</div>
+
+<script>
+(function () {
+    var field = "rd_peer_eval_";
+    var total = 0, rated = 0;
+    function recalc() {
+        total = 0; rated = 0;
+        for (var i = 0; i < 10; i++) {
+            var checked = document.querySelector('input[name="' + field + i + '"]:checked');
+            if (checked) { total += parseInt(checked.value, 10); rated++; }
+        }
+        var mean = document.getElementById('rfMean');
+        var hint = document.getElementById('rfHint');
+        if (mean) mean.textContent = rated ? (total / rated).toFixed(2) + ' / 5' : '—';
+        if (hint) {
+            hint.textContent = rated === 10
+                ? 'All 10 elements rated.'
+                : 'Rate all 10 elements to complete this appendix (' + rated + '/10 done).';
+        }
+    }
+    document.addEventListener('change', function (e) {
+        if (e.target.name && e.target.name.indexOf(field) === 0) recalc();
+    });
+    recalc();
+})();
+</script>
+<h2>Module 12 — Appendix G</h2><div class="card form-card">
+    <h4 class="form-card-title">Appendix G: Professional Development for Teaching &amp; Learning</h4>
+    <p class="muted form-card-desc">
+        Record every professional-development activity for the year. Each group carries its own cap and the
+        appendix total is capped at 5 points.
+    </p>
+
+    <div class="appendix-section">
+        <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">Advanced HE</span>
+                <span class="scoring-section-total">Score: <span id="gdAdvheScore">0.00</span> / 2 pts</span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">
+                Have you achieved the fellowship of Advance HE? &mdash; 2 points if Yes.
+            </p>
+            <select name="rd_advhe" id="rd_advhe" style="max-width:260px;">
+                <option value="No" >No</option>
+                <option value="Yes" selected>Yes</option>
+            </select>
+        </div>
+
+        <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">CELTA/DELTA <span style="font-weight:400; font-size:11px; color:var(--surface-muted);">(For FP Faculty Members Only)</span></span>
+                <span class="scoring-section-total">Score: <span id="gdCeltaScore">0.00</span> / 2 pts</span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">
+                Have you completed your CELTA/DELTA certification? &mdash; 2 points if Yes.
+            </p>
+            <select name="rd_celta" id="rd_celta" style="max-width:260px;">
+                <option value="No" selected>No</option>
+                <option value="Yes" >Yes</option>
+            </select>
+        </div>
+    </div>
+
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Certified CTL Workshops</div>
+            <p class="muted" style="margin:-4px 0 8px; font-size:11px;">0.5 point for each certified CTL workshop attended. Maximum 3 points.</p>
+
+            <div class="rd-table-wrap">
+                <table class="rd-table" id="ctlTable">
+                    <thead>
+                        <tr>
+                            <th class="rd-num">#</th>
+                                                        <th style="width:56%">Title of workshop attended</th>
+                                                        <th style="width:20%">Date</th>
+                                                        <th style="width:60px;">Evidence attached</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="ctlRows">
+                        <tr data-sec="ctl"><td class="rd-num">1</td><td><input name="rd_ctl_title[]" type="text" placeholder="Workshop title" value="From Tests to Transformation"></td><td><input name="rd_ctl_date[]" type="date" value="2025-10-15"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_ctl_ev[]" value="0" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr><tr data-sec="ctl"><td class="rd-num">2</td><td><input name="rd_ctl_title[]" type="text" placeholder="Workshop title" value="DU SIS and Moodle Systems"></td><td><input name="rd_ctl_date[]" type="date" value="2025-10-14"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_ctl_ev[]" value="1" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr><tr data-sec="ctl"><td class="rd-num">3</td><td><input name="rd_ctl_title[]" type="text" placeholder="Workshop title" value="Giving effective feedback 1"></td><td><input name="rd_ctl_date[]" type="date" value="2026-01-18"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_ctl_ev[]" value="2" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr><tr data-sec="ctl"><td class="rd-num">4</td><td><input name="rd_ctl_title[]" type="text" placeholder="Workshop title" value="Item writing"></td><td><input name="rd_ctl_date[]" type="date" value="2026-02-25"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_ctl_ev[]" value="3"></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr>                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="rd-add" onclick="gdAdd('ctl')">+ Add Workshop</button>
+
+            <div class="rd-group-total">
+                <span>Subtotal (max 3)</span>
+                <span id="ctlTotal">0.00 / 3</span>
+            </div>
+        </div>
+    </div>
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">International Faculty Development Program</div>
+            <p class="muted" style="margin:-4px 0 8px; font-size:11px;">Any international faculty development program of a minimum 3 days gets 1 point. Maximum 2 points.</p>
+
+            <div class="rd-table-wrap">
+                <table class="rd-table" id="intlTable">
+                    <thead>
+                        <tr>
+                            <th class="rd-num">#</th>
+                                                        <th style="width:56%">Title of workshop attended</th>
+                                                        <th style="width:20%">Date (To-From)</th>
+                                                        <th style="width:60px;">Evidence attached</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="intlRows">
+                        <tr data-sec="intl"><td class="rd-num">1</td><td><input name="rd_intl_title[]" type="text" placeholder="Program title" value="TBL Fundamental Series"></td><td><input name="rd_intl_date[]" type="text" placeholder="e.g. 12/01/2026 - 15/01/2026" value="12/01/2026 - 15/01/2026"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_intl_ev[]" value="0" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr>                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="rd-add" onclick="gdAdd('intl')">+ Add Program</button>
+
+            <div class="rd-group-total">
+                <span>Subtotal (max 2)</span>
+                <span id="intlTotal">0.00 / 2</span>
+            </div>
+        </div>
+    </div>
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Workshop / Symposium by MOHERI &amp; Professional Development for Research Workshops by DR</div>
+            <p class="muted" style="margin:-4px 0 8px; font-size:11px;">0.5 point for each workshop or symposium attended. Maximum 2 points.</p>
+
+            <div class="rd-table-wrap">
+                <table class="rd-table" id="moheriTable">
+                    <thead>
+                        <tr>
+                            <th class="rd-num">#</th>
+                                                        <th style="width:56%">Title of workshop attended</th>
+                                                        <th style="width:20%">Date</th>
+                                                        <th style="width:60px;">Evidence attached</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="moheriRows">
+                        <tr data-sec="moheri"><td class="rd-num">1</td><td><input name="rd_moheri_title[]" type="text" placeholder="Workshop title" value="Aligning Research with Oman Vision 2040"></td><td><input name="rd_moheri_date[]" type="date" value="2025-10-16"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_moheri_ev[]" value="0" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr><tr data-sec="moheri"><td class="rd-num">2</td><td><input name="rd_moheri_title[]" type="text" placeholder="Workshop title" value="Annual Research Day"></td><td><input name="rd_moheri_date[]" type="date" value="2025-11-25"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_moheri_ev[]" value="1" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr>                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="rd-add" onclick="gdAdd('moheri')">+ Add Workshop</button>
+
+            <div class="rd-group-total">
+                <span>Subtotal (max 2)</span>
+                <span id="moheriTotal">0.00 / 2</span>
+            </div>
+        </div>
+    </div>
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Group 4: Any other Activity</div>
+            <p class="muted" style="margin:-4px 0 8px; font-size:11px;">0.25 point for each activity with evidence attached. Maximum 2 points.</p>
+
+            <div class="rd-table-wrap">
+                <table class="rd-table" id="otherTable">
+                    <thead>
+                        <tr>
+                            <th class="rd-num">#</th>
+                                                        <th style="width:76%">Activity</th>
+                                                        <th style="width:60px;">Evidence attached</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="otherRows">
+                        <tr data-sec="other"><td class="rd-num">1</td><td><input name="rd_other_act[]" type="text" placeholder="Details of activity" value="Sustainability week"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_other_ev[]" value="0" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr><tr data-sec="other"><td class="rd-num">2</td><td><input name="rd_other_act[]" type="text" placeholder="Details of activity" value="DX 25 International conference"></td><td class="rf-cell"><input type="checkbox" class="gd-ev" name="rd_other_ev[]" value="1" checked></td><td><button type="button" class="rd-rm" onclick="gdRemove(this)">&times;</button></td></tr>                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="rd-add" onclick="gdAdd('other')">+ Add Activity</button>
+
+            <div class="rd-group-total">
+                <span>Subtotal (max 2)</span>
+                <span id="otherTotal">0.00 / 2</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="scoring-final" id="gdFinalBar">
+        <span class="scoring-final-label">Final Total Score for Professional Development for Teaching &amp; Learning</span>
+        <span class="scoring-final-value" id="gdGrandTotal">0.00 / 5</span>
+    </div>
+
+    <div class="appendix-notes" style="margin-top:16px;">
+        <span><strong>NOTE PLEASE:</strong></span>
+        <span><strong>1)</strong> For those achieving the fellowship of Advance HE in AY 2022-23 and AY 2023-24 or CELTA/DELTA certification (for FP faculty) shall get 2 points out of 5 in this category.</span>
+        <span><strong>2)</strong> Certified CTL workshops attendance shall be termed as professional development and for each event attended the faculty shall score 0.5 points to a maximum cap of 3 out of 5.</span>
+        <span><strong>3)</strong> Any international faculty development program for a period of minimum 3 days attended shall get 1 point.</span>
+        <span><strong>4)</strong> Any other workshop / symposium conducted by MOHERI shall get 0.5 points for each event attended.</span>
+        <span><strong>5)</strong> Any other activity shall get 0.25 for each activity attached.</span>
+    </div>
+</div>
+
+<script>
+(function () {
+    var config = [{"id":"ctl","base":"rd_ctl","score":0.5,"cap":3,"limit":10,"cols":[{"f":"title","type":"text"},{"f":"date","type":"date"}]},{"id":"intl","base":"rd_intl","score":1,"cap":2,"limit":5,"cols":[{"f":"title","type":"text"},{"f":"date","type":"text"}]},{"id":"moheri","base":"rd_moheri","score":0.5,"cap":2,"limit":5,"cols":[{"f":"title","type":"text"},{"f":"date","type":"date"}]},{"id":"other","base":"rd_other","score":0.25,"cap":2,"limit":10,"cols":[{"f":"act","type":"text"}]}];
+    var templates = {"ctl":"<tr data-sec=\"ctl\"><td class=\"rd-num\">1<\/td><td><input name=\"rd_ctl_title[]\" type=\"text\" placeholder=\"Workshop title\" value=\"\"><\/td><td><input name=\"rd_ctl_date[]\" type=\"date\" value=\"\"><\/td><td class=\"rf-cell\"><input type=\"checkbox\" class=\"gd-ev\" name=\"rd_ctl_ev[]\" value=\"0\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"gdRemove(this)\">&times;<\/button><\/td><\/tr>","intl":"<tr data-sec=\"intl\"><td class=\"rd-num\">1<\/td><td><input name=\"rd_intl_title[]\" type=\"text\" placeholder=\"Program title\" value=\"\"><\/td><td><input name=\"rd_intl_date[]\" type=\"text\" placeholder=\"e.g. 12\/01\/2026 - 15\/01\/2026\" value=\"\"><\/td><td class=\"rf-cell\"><input type=\"checkbox\" class=\"gd-ev\" name=\"rd_intl_ev[]\" value=\"0\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"gdRemove(this)\">&times;<\/button><\/td><\/tr>","moheri":"<tr data-sec=\"moheri\"><td class=\"rd-num\">1<\/td><td><input name=\"rd_moheri_title[]\" type=\"text\" placeholder=\"Workshop title\" value=\"\"><\/td><td><input name=\"rd_moheri_date[]\" type=\"date\" value=\"\"><\/td><td class=\"rf-cell\"><input type=\"checkbox\" class=\"gd-ev\" name=\"rd_moheri_ev[]\" value=\"0\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"gdRemove(this)\">&times;<\/button><\/td><\/tr>","other":"<tr data-sec=\"other\"><td class=\"rd-num\">1<\/td><td><input name=\"rd_other_act[]\" type=\"text\" placeholder=\"Details of activity\" value=\"\"><\/td><td class=\"rf-cell\"><input type=\"checkbox\" class=\"gd-ev\" name=\"rd_other_ev[]\" value=\"0\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"gdRemove(this)\">&times;<\/button><\/td><\/tr>"};
+    var order = ["ctl","intl","moheri","other"];
+
+    function rowsOf(id) {
+        var body = document.getElementById(id + 'Rows');
+        return body ? Array.prototype.slice.call(body.querySelectorAll('tr')) : [];
+    }
+
+    function renumber(id) {
+        rowsOf(id).forEach(function (tr, i) {
+            tr.querySelector('.rd-num').textContent = i + 1;
+            var ev = tr.querySelector('.gd-ev');
+            if (ev) ev.value = i;
+        });
+    }
+
+    function rawTotal(id) {
+        var cfg = config.filter(function (c) { return c.id === id; })[0];
+        if (!cfg) return 0;
+        var count = 0;
+        rowsOf(id).forEach(function (tr) {
+            var first = tr.querySelector('input[name^="' + cfg.base + '_"]');
+            if (first && first.value.trim() !== '') count++;
+        });
+        return Math.min(count * cfg.score, cfg.cap);
+    }
+
+    function recalcAll() {
+        var advhe = (document.getElementById('rd_advhe') || {}).value === 'Yes' ? 2 : 0;
+        var celta = (document.getElementById('rd_celta') || {}).value === 'Yes' ? 2 : 0;
+        set('gdAdvheScore', advhe, 2);
+        set('gdCeltaScore', celta, 2);
+
+        var sum = advhe + celta;
+        order.forEach(function (id) {
+            var cfg = config.filter(function (c) { return c.id === id; })[0];
+            var v = rawTotal(id);
+            sum += v;
+            set(id + 'Total', v, cfg.cap);
+        });
+
+        var total = Math.min(sum, 5);
+        var grand = document.getElementById('gdGrandTotal');
+        if (grand) grand.textContent = total.toFixed(2) + ' / 5';
+        var bar = document.getElementById('gdFinalBar');
+        if (bar) bar.classList.toggle('over-cap', sum > 5);
+    }
+
+    function set(id, value, cap) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = value.toFixed(2) + ' / ' + cap;
+        if (el.parentNode && el.parentNode.classList) {
+            el.parentNode.classList.toggle('over', value >= cap && value > 0);
+        }
+    }
+
+    window.gdAdd = function (id) {
+        var cfg = config.filter(function (c) { return c.id === id; })[0];
+        var body = document.getElementById(id + 'Rows');
+        if (!cfg || !body) return;
+        if (body.querySelectorAll('tr').length >= cfg.limit) return;
+        var n = body.querySelectorAll('tr').length + 1;
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-sec', id);
+        tr.innerHTML = templates[id].replace(/<td class="rd-num">\d+<\/td>/, '<td class="rd-num">' + n + '</td>');
+        body.appendChild(tr);
+        renumber(id);
+        recalcAll();
+    };
+
+    window.gdRemove = function (btn) {
+        var tr = btn.closest('tr');
+        var id = tr.getAttribute('data-sec');
+        tr.remove();
+        renumber(id);
+        recalcAll();
+    };
+
+    document.addEventListener('input', function (e) {
+        if (e.target.name && e.target.name.indexOf('rd_') === 0) recalcAll();
+    });
+    document.addEventListener('change', function (e) {
+        if (e.target.id === 'rd_advhe' || e.target.id === 'rd_celta') recalcAll();
+        if (e.target.name && e.target.name.indexOf('rd_') === 0) recalcAll();
+    });
+
+    recalcAll();
+})();
+</script>
+</body></html>

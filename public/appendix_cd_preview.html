@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AFAR Appendix C &amp; D — rebuilt forms</title><link rel="stylesheet" href="http://localhost/com-erp/public/css/app.css"><style>body{padding:24px; background:var(--bg, #f5f6fa);}h2{font-size:15px; margin:28px 0 10px; color:#0f2c52; letter-spacing:.06em; text-transform:uppercase;}.stack{display:block;} label{display:block;}</style></head><body><h1 style="font-size:20px; color:#0f2c52;">AFAR Appendix C &amp; D — rebuilt to the official 2025-26 workbook</h1><p class="muted" style="max-width:900px;">Live, prefilled with representative data. Cards now match their titles: Appendix C = Research &amp; Scholarly Activities (module 8, <code>rd_*</code>), Appendix D = University &amp; Community Services (module 9, <code>svc_*</code>).</p><h2>Module 8 — Appendix C</h2><div class="card form-card">
+    <h4 class="form-card-title">Appendix C: Research &amp; Scholarly Activities</h4>
+    <p class="muted form-card-desc">
+        Complete every group. Ratings are entered by the faculty member and verified by the Department Chairperson.
+        Caps: Group 2 = 3, Group 3 = 2, Group 4 = 1, appendix total = 5 points.
+    </p>
+
+    <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Group 1: Research Publication</div>
+
+            <div class="rd-sub-title">Mandatory Requirement</div>
+                <div class="rd-table-wrap">
+        <table class="rd-table" id="g1aTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:20%">Title of Research Paper</th><th style="width:13%">Sector</th><th style="width:12%">Authorship</th><th style="width:15%">Journal</th><th style="width:8%">Total No. of Authors Involved</th><th style="width:11%">Indexing</th><th style="width:7%">Rank</th><th style="width:7%">Rating</th><th></th></tr></thead>            <tbody id="g1aRows">
+                                                            <tr data-group="g1a"><td class="rd-num">@@N@@</td><td><input name="rd_g1a_title[]" type="text" placeholder="Paper title" value="Engineered MnO2 nanorod/graphene aerogel sensor…"></td><td><input name="rd_g1a_sector[]" type="text" placeholder="e.g. Medical and health sciences" value="Medical and health sciences"></td><td><select name="rd_g1a_authorship[]"><option value="">Choose...</option><option value="Lone Author">Lone Author</option><option value="First Author" selected>First Author</option><option value="Second Author or Lone Author from DU">Second Author or Lone Author from DU</option><option value="Co-Author">Co-Author</option></select></td><td><input name="rd_g1a_journal[]" type="text" placeholder="Journal + indexing details" value="Microchemical Journal"></td><td><input name="rd_g1a_authors[]" type="number" min="0" step="1" placeholder="10" value="10"></td><td><select name="rd_g1a_indexing[]"><option value="">Choose...</option><option value="Scopus">Scopus</option><option value="Scopus with Web of Science IF" selected>Scopus with Web of Science IF</option><option value="Web of Science">Web of Science</option><option value="Other">Other</option></select></td><td><select name="rd_g1a_rank[]"><option value="">Choose...</option><option value="Q1">Q1</option><option value="Q2" selected>Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></td><td><input name="rd_g1a_rating[]" type="number" step="0.5" min="0" max="10" value="2" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                                                </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g1a')">+ Add Publication</button>
+    
+            <div class="rd-sub-title" style="margin-top:14px;">Additional Publications</div>
+                <div class="rd-table-wrap">
+        <table class="rd-table" id="g1bTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:20%">Title of Research Paper</th><th style="width:13%">Sector</th><th style="width:12%">Authorship</th><th style="width:15%">Journal</th><th style="width:8%">Total No. of Authors Involved</th><th style="width:11%">Indexing</th><th style="width:7%">Rank</th><th style="width:7%">Rating</th><th></th></tr></thead>            <tbody id="g1bRows">
+                                                            <tr data-group="g1b"><td class="rd-num">@@N@@</td><td><input name="rd_g1b_title[]" type="text" placeholder="Paper title" value="Targeting TNFR1-driven necroptosis in breast cancer"></td><td><input name="rd_g1b_sector[]" type="text" placeholder="e.g. Medical and health sciences" value="Medical and health sciences"></td><td><select name="rd_g1b_authorship[]"><option value="">Choose...</option><option value="Lone Author">Lone Author</option><option value="First Author" selected>First Author</option><option value="Second Author or Lone Author from DU">Second Author or Lone Author from DU</option><option value="Co-Author">Co-Author</option></select></td><td><input name="rd_g1b_journal[]" type="text" placeholder="Journal + indexing details" value="EXCLI Journal"></td><td><input name="rd_g1b_authors[]" type="number" min="0" step="1" placeholder="10" value="8"></td><td><select name="rd_g1b_indexing[]"><option value="">Choose...</option><option value="Scopus">Scopus</option><option value="Scopus with Web of Science IF" selected>Scopus with Web of Science IF</option><option value="Web of Science">Web of Science</option><option value="Other">Other</option></select></td><td><select name="rd_g1b_rank[]"><option value="">Choose...</option><option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></td><td><input name="rd_g1b_rating[]" type="number" step="0.5" min="0" max="10" value="2" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                                                </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g1b')">+ Add Publication</button>
+    
+            <div class="appendix-notes" style="margin-top:6px;">
+                <span>* The lecturers should provide details of indexing in the &lsquo;Journal&rsquo; section.</span>
+            </div>
+            <div class="rd-group-total"><span>Group 1 Total Score</span><span id="g1Total">0.00 / 5</span></div>
+        </div>
+    </div>
+
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Group 2: Research Grants, Consultancy, Books &amp; Book Chapters</div>
+                                            <div class="rd-sub-title">A. Research Grants from DU, MoHERI or Other Funding Bodies</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g2aTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:26%">Title of Research Project</th><th style="width:12%">Researcher's Role</th><th style="width:15%">Type of Grant</th><th style="width:13%">Funded Amount</th><th style="width:18%">Funding Body</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g2aRows">
+                                                            <tr data-group="g2a"><td class="rd-num">@@N@@</td><td><input name="rd_g2a_title[]" type="text" placeholder="Project title" value="TRC collaborative grant"></td><td><select name="rd_g2a_role[]"><option value="">Choose...</option><option value="PI">PI</option><option value="Co-PI" selected>Co-PI</option></select></td><td><input name="rd_g2a_type[]" type="text" placeholder="e.g. Institutional / TRC" value="TRC"></td><td><input name="rd_g2a_amount[]" type="text" placeholder="Amount" value="15,000"></td><td><input name="rd_g2a_funder[]" type="text" placeholder="Funding body" value="DU"></td><td><input name="rd_g2a_rating[]" type="number" step="0.5" min="0" max="10" value="3" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                                                </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g2a')">+ Add Grant</button>
+                                                <div class="rd-sub-title">B. Registered Patents with University Affiliation (National/International)</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g2bTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:54%">Title of Patent</th><th style="width:24%">National/International</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g2bRows">
+                                    <tr data-group="g2b"><td class="rd-num">@@N@@</td><td><input name="rd_g2b_title[]" type="text" placeholder="Patent title" value=""></td><td><select name="rd_g2b_scope[]"><option value="">Choose...</option><option value="National">National</option><option value="International">International</option></select></td><td><input name="rd_g2b_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g2b')">+ Add Patent</button>
+                                                <div class="rd-sub-title">C. Consultancy Activities with University Affiliation (National/International)</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g2cTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:44%">Consultancy Activity</th><th style="width:20%">National/International</th><th style="width:16%">Paid/Unpaid</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g2cRows">
+                                    <tr data-group="g2c"><td class="rd-num">@@N@@</td><td><input name="rd_g2c_title[]" type="text" placeholder="Activity description" value=""></td><td><select name="rd_g2c_scope[]"><option value="">Choose...</option><option value="National">National</option><option value="International">International</option></select></td><td><select name="rd_g2c_paid[]"><option value="">Choose...</option><option value="Paid">Paid</option><option value="Unpaid">Unpaid</option></select></td><td><input name="rd_g2c_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g2c')">+ Add Consultancy</button>
+                                                <div class="rd-sub-title">D. Research Grants from DU, MoHERI or Other Funding Bodies for Collaborative Research with Students</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g2dTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:28%">Title of Research Project</th><th style="width:16%">Type of Grant</th><th style="width:20%">Funding Body</th><th style="width:16%">Funded Amount</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g2dRows">
+                                    <tr data-group="g2d"><td class="rd-num">@@N@@</td><td><input name="rd_g2d_title[]" type="text" placeholder="Project title" value=""></td><td><input name="rd_g2d_type[]" type="text" placeholder="e.g. DU / MoHERI" value=""></td><td><input name="rd_g2d_funder[]" type="text" placeholder="Funding body" value=""></td><td><input name="rd_g2d_amount[]" type="text" placeholder="Amount" value=""></td><td><input name="rd_g2d_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g2d')">+ Add Grant</button>
+                                                <div class="rd-sub-title">E. Books (National/International)</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g2eTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:24%">Title of Book</th><th style="width:14%">Authorship</th><th style="width:14%">Indexing</th><th style="width:18%">Publisher</th><th style="width:14%">National/International</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g2eRows">
+                                    <tr data-group="g2e"><td class="rd-num">@@N@@</td><td><input name="rd_g2e_title[]" type="text" placeholder="Book title" value=""></td><td><select name="rd_g2e_authorship[]"><option value="">Choose...</option><option value="Sole Author">Sole Author</option><option value="First Author">First Author</option><option value="Second Author or Lone Author from DU">Second Author or Lone Author from DU</option><option value="Editor">Editor</option></select></td><td><select name="rd_g2e_indexing[]"><option value="">Choose...</option><option value="Scopus">Scopus</option><option value="Scopus with Web of Science IF">Scopus with Web of Science IF</option><option value="Web of Science">Web of Science</option><option value="Other">Other</option></select></td><td><input name="rd_g2e_publisher[]" type="text" placeholder="Publisher" value=""></td><td><select name="rd_g2e_scope[]"><option value="">Choose...</option><option value="National">National</option><option value="International">International</option></select></td><td><input name="rd_g2e_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g2e')">+ Add Book</button>
+                                                <div class="rd-sub-title">F. Book Chapter (National/International)</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g2fTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:22%">Title of Book Chapter</th><th style="width:16%">Book</th><th style="width:13%">Authorship</th><th style="width:13%">Indexing</th><th style="width:14%">Publisher</th><th style="width:12%">National/International</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g2fRows">
+                                    <tr data-group="g2f"><td class="rd-num">@@N@@</td><td><input name="rd_g2f_title[]" type="text" placeholder="Chapter title" value=""></td><td><input name="rd_g2f_book[]" type="text" placeholder="Book name" value=""></td><td><select name="rd_g2f_authorship[]"><option value="">Choose...</option><option value="Sole Author">Sole Author</option><option value="First Author">First Author</option><option value="Second Author or Lone Author from DU">Second Author or Lone Author from DU</option><option value="Editor">Editor</option></select></td><td><select name="rd_g2f_indexing[]"><option value="">Choose...</option><option value="Scopus">Scopus</option><option value="Scopus with Web of Science IF">Scopus with Web of Science IF</option><option value="Web of Science">Web of Science</option><option value="Other">Other</option></select></td><td><input name="rd_g2f_publisher[]" type="text" placeholder="Publisher" value=""></td><td><select name="rd_g2f_scope[]"><option value="">Choose...</option><option value="National">National</option><option value="International">International</option></select></td><td><input name="rd_g2f_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g2f')">+ Add Chapter</button>
+                            <div class="rd-group-total">
+                <span>Group 2 Total Score (max 3)</span>
+                <span id="g2Total">0.00 / 3</span>
+            </div>
+        </div>
+    </div>
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Group 3: Conferences, Symposia &amp; Workshops, Editorial Board Memberships, Reviewership, Research Papers in Specified Databases</div>
+                                            <div class="rd-sub-title">A. Conferences, Symposia &amp; Workshops</div>
+                                                <p class="muted" style="margin:-4px 0 6px; font-size:11px;">If the conference proceedings are indexed, an additional 0.5 rating point is given.</p>
+                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g3aTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:28%">Title of Conference / Symposium / Workshop</th><th style="width:24%">Title of Paper Presented</th><th style="width:15%">National/International</th><th style="width:15%">Authorship</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g3aRows">
+                                    <tr data-group="g3a"><td class="rd-num">@@N@@</td><td><input name="rd_g3a_title[]" type="text" placeholder="Event title" value=""></td><td><input name="rd_g3a_paper[]" type="text" placeholder="Paper title (if any)" value=""></td><td><select name="rd_g3a_scope[]"><option value="">Choose...</option><option value="National">National</option><option value="International">International</option></select></td><td><select name="rd_g3a_authorship[]"><option value="">Choose...</option><option value="Presenter">Presenter</option><option value="Lone Author">Lone Author</option><option value="First Author">First Author</option><option value="Co-Author">Co-Author</option></select></td><td><input name="rd_g3a_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g3a')">+ Add Entry</button>
+                                                <div class="rd-sub-title">B. Editorial Board Memberships</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g3bTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:56%">Name of Journal</th><th style="width:24%">Indexing</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g3bRows">
+                                                            <tr data-group="g3b"><td class="rd-num">@@N@@</td><td><input name="rd_g3b_journal[]" type="text" placeholder="Journal name" value="PlosOne"></td><td><select name="rd_g3b_indexing[]"><option value="">Choose...</option><option value="Scopus">Scopus</option><option value="Scopus with Web of Science IF">Scopus with Web of Science IF</option><option value="Web of Science">Web of Science</option><option value="Other">Other</option><option value="Journal with Impact Factor" selected>Journal with Impact Factor</option></select></td><td><input name="rd_g3b_rating[]" type="number" step="0.5" min="0" max="10" value="1" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                                                </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g3b')">+ Add Entry</button>
+                                                <div class="rd-sub-title">C. Reviewership</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g3cTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:56%">Details of Reviewership</th><th style="width:24%">Nature of Reviewership</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g3cRows">
+                                    <tr data-group="g3c"><td class="rd-num">@@N@@</td><td><input name="rd_g3c_title[]" type="text" placeholder="Details of the reviewed work" value=""></td><td><input name="rd_g3c_nature[]" type="text" placeholder="e.g. Journals or Conference Paper" value=""></td><td><input name="rd_g3c_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g3c')">+ Add Entry</button>
+                                                <div class="rd-sub-title">D. Research Paper Published in Specified Database</div>
+                                                    <div class="rd-table-wrap">
+        <table class="rd-table" id="g3dTable">
+            <thead><tr><th class="rd-num">#</th><th style="width:28%">Title of Research Paper</th><th style="width:16%">Authorship</th><th style="width:22%">Title of Journal</th><th style="width:16%">Indexing</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g3dRows">
+                                    <tr data-group="g3d"><td class="rd-num">@@N@@</td><td><input name="rd_g3d_title[]" type="text" placeholder="Paper title" value=""></td><td><select name="rd_g3d_authorship[]"><option value="">Choose...</option><option value="Lone Author">Lone Author</option><option value="First Author">First Author</option><option value="Second Author or Lone Author from DU">Second Author or Lone Author from DU</option><option value="Co-Author">Co-Author</option></select></td><td><input name="rd_g3d_journal[]" type="text" placeholder="Journal name" value=""></td><td><select name="rd_g3d_indexing[]"><option value="">Choose...</option><option value="Scopus">Scopus</option><option value="Scopus with Web of Science IF">Scopus with Web of Science IF</option><option value="Web of Science">Web of Science</option><option value="Other">Other</option></select></td><td><input name="rd_g3d_rating[]" type="number" step="0.5" min="0" max="10" value="0" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                            </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g3d')">+ Add Entry</button>
+                            <div class="rd-group-total">
+                <span>Group 3 Total Score (max 2)</span>
+                <span id="g3Total">0.00 / 2</span>
+            </div>
+        </div>
+    </div>
+        <div class="appendix-section">
+        <div class="rd-group">
+            <div class="rd-group-title">Group 4: Any other Research Activity</div>
+                                                                <div class="rd-table-wrap">
+        <table class="rd-table" id="g4Table">
+            <thead><tr><th class="rd-num">#</th><th style="width:26%">Activity</th><th style="width:34%">Details of Activity</th><th style="width:20%">Evidence</th><th style="width:8%">Rating</th><th></th></tr></thead>            <tbody id="g4Rows">
+                                                            <tr data-group="g4"><td class="rd-num">@@N@@</td><td><input name="rd_g4_title[]" type="text" placeholder="Activity name" value="Active Membership of Professional Bodies"></td><td><input name="rd_g4_detail[]" type="text" placeholder="Details" value="American College of Clinical Pharmacology, USA"></td><td><input name="rd_g4_evidence[]" type="text" placeholder="Yes / document reference" value="Yes"></td><td><input name="rd_g4_rating[]" type="number" step="0.5" min="0" max="10" value="0.25" class="rd-score-input"></td><td><button type="button" class="rd-rm" onclick="rdRemove(this)">&times;</button></td></tr>                                                </tbody>
+        </table>
+    </div>
+    <button type="button" class="rd-add" onclick="rdAdd('g4')">+ Add Activity</button>
+                            <div class="rd-group-total">
+                <span>Group 4 Total Score (max 1)</span>
+                <span id="g4Total">0.00 / 1</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="scoring-final" id="cdFinalBar">
+        <span class="scoring-final-label">Total Score &mdash; Appendix C</span>
+        <span class="scoring-final-value" id="cdGrandTotal">0.00 / 5</span>
+    </div>
+
+    <div class="appendix-notes" style="margin-top:16px;">
+        <span><strong>Group 1</strong> is uncapped within the appendix and is capped at 5 points in Section II.</span>
+        <span><strong>Group 2</strong> is capped at 3 points, <strong>Group 3</strong> at 2 points and <strong>Group 4</strong> at 1 point.</span>
+        <span>Groups 2 + 3 + 4 combined are capped at 3 points, and the Appendix C total at 5 points.</span>
+        <span><strong>*</strong> The lecturers should provide details of indexing in the &lsquo;Journal&rsquo; section.</span>
+    </div>
+</div>
+
+<script>
+(function () {
+    var templates = {"g1a":"<tr data-group=\"g1a\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g1a_title[]\" type=\"text\" placeholder=\"Paper title\" value=\"\"><\/td><td><input name=\"rd_g1a_sector[]\" type=\"text\" placeholder=\"e.g. Medical and health sciences\" value=\"\"><\/td><td><select name=\"rd_g1a_authorship[]\"><option value=\"\">Choose...<\/option><option value=\"Lone Author\">Lone Author<\/option><option value=\"First Author\">First Author<\/option><option value=\"Second Author or Lone Author from DU\">Second Author or Lone Author from DU<\/option><option value=\"Co-Author\">Co-Author<\/option><\/select><\/td><td><input name=\"rd_g1a_journal[]\" type=\"text\" placeholder=\"Journal + indexing details\" value=\"\"><\/td><td><input name=\"rd_g1a_authors[]\" type=\"number\" min=\"0\" step=\"1\" placeholder=\"10\" value=\"\"><\/td><td><select name=\"rd_g1a_indexing[]\"><option value=\"\">Choose...<\/option><option value=\"Scopus\">Scopus<\/option><option value=\"Scopus with Web of Science IF\">Scopus with Web of Science IF<\/option><option value=\"Web of Science\">Web of Science<\/option><option value=\"Other\">Other<\/option><\/select><\/td><td><select name=\"rd_g1a_rank[]\"><option value=\"\">Choose...<\/option><option value=\"Q1\">Q1<\/option><option value=\"Q2\">Q2<\/option><option value=\"Q3\">Q3<\/option><option value=\"Q4\">Q4<\/option><\/select><\/td><td><input name=\"rd_g1a_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g1b":"<tr data-group=\"g1b\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g1b_title[]\" type=\"text\" placeholder=\"Paper title\" value=\"\"><\/td><td><input name=\"rd_g1b_sector[]\" type=\"text\" placeholder=\"e.g. Medical and health sciences\" value=\"\"><\/td><td><select name=\"rd_g1b_authorship[]\"><option value=\"\">Choose...<\/option><option value=\"Lone Author\">Lone Author<\/option><option value=\"First Author\">First Author<\/option><option value=\"Second Author or Lone Author from DU\">Second Author or Lone Author from DU<\/option><option value=\"Co-Author\">Co-Author<\/option><\/select><\/td><td><input name=\"rd_g1b_journal[]\" type=\"text\" placeholder=\"Journal + indexing details\" value=\"\"><\/td><td><input name=\"rd_g1b_authors[]\" type=\"number\" min=\"0\" step=\"1\" placeholder=\"10\" value=\"\"><\/td><td><select name=\"rd_g1b_indexing[]\"><option value=\"\">Choose...<\/option><option value=\"Scopus\">Scopus<\/option><option value=\"Scopus with Web of Science IF\">Scopus with Web of Science IF<\/option><option value=\"Web of Science\">Web of Science<\/option><option value=\"Other\">Other<\/option><\/select><\/td><td><select name=\"rd_g1b_rank[]\"><option value=\"\">Choose...<\/option><option value=\"Q1\">Q1<\/option><option value=\"Q2\">Q2<\/option><option value=\"Q3\">Q3<\/option><option value=\"Q4\">Q4<\/option><\/select><\/td><td><input name=\"rd_g1b_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g2a":"<tr data-group=\"g2a\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g2a_title[]\" type=\"text\" placeholder=\"Project title\" value=\"\"><\/td><td><select name=\"rd_g2a_role[]\"><option value=\"\">Choose...<\/option><option value=\"PI\">PI<\/option><option value=\"Co-PI\">Co-PI<\/option><\/select><\/td><td><input name=\"rd_g2a_type[]\" type=\"text\" placeholder=\"e.g. Institutional \/ TRC\" value=\"\"><\/td><td><input name=\"rd_g2a_amount[]\" type=\"text\" placeholder=\"Amount\" value=\"\"><\/td><td><input name=\"rd_g2a_funder[]\" type=\"text\" placeholder=\"Funding body\" value=\"\"><\/td><td><input name=\"rd_g2a_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g2b":"<tr data-group=\"g2b\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g2b_title[]\" type=\"text\" placeholder=\"Patent title\" value=\"\"><\/td><td><select name=\"rd_g2b_scope[]\"><option value=\"\">Choose...<\/option><option value=\"National\">National<\/option><option value=\"International\">International<\/option><\/select><\/td><td><input name=\"rd_g2b_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g2c":"<tr data-group=\"g2c\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g2c_title[]\" type=\"text\" placeholder=\"Activity description\" value=\"\"><\/td><td><select name=\"rd_g2c_scope[]\"><option value=\"\">Choose...<\/option><option value=\"National\">National<\/option><option value=\"International\">International<\/option><\/select><\/td><td><select name=\"rd_g2c_paid[]\"><option value=\"\">Choose...<\/option><option value=\"Paid\">Paid<\/option><option value=\"Unpaid\">Unpaid<\/option><\/select><\/td><td><input name=\"rd_g2c_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g2d":"<tr data-group=\"g2d\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g2d_title[]\" type=\"text\" placeholder=\"Project title\" value=\"\"><\/td><td><input name=\"rd_g2d_type[]\" type=\"text\" placeholder=\"e.g. DU \/ MoHERI\" value=\"\"><\/td><td><input name=\"rd_g2d_funder[]\" type=\"text\" placeholder=\"Funding body\" value=\"\"><\/td><td><input name=\"rd_g2d_amount[]\" type=\"text\" placeholder=\"Amount\" value=\"\"><\/td><td><input name=\"rd_g2d_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g2e":"<tr data-group=\"g2e\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g2e_title[]\" type=\"text\" placeholder=\"Book title\" value=\"\"><\/td><td><select name=\"rd_g2e_authorship[]\"><option value=\"\">Choose...<\/option><option value=\"Sole Author\">Sole Author<\/option><option value=\"First Author\">First Author<\/option><option value=\"Second Author or Lone Author from DU\">Second Author or Lone Author from DU<\/option><option value=\"Editor\">Editor<\/option><\/select><\/td><td><select name=\"rd_g2e_indexing[]\"><option value=\"\">Choose...<\/option><option value=\"Scopus\">Scopus<\/option><option value=\"Scopus with Web of Science IF\">Scopus with Web of Science IF<\/option><option value=\"Web of Science\">Web of Science<\/option><option value=\"Other\">Other<\/option><\/select><\/td><td><input name=\"rd_g2e_publisher[]\" type=\"text\" placeholder=\"Publisher\" value=\"\"><\/td><td><select name=\"rd_g2e_scope[]\"><option value=\"\">Choose...<\/option><option value=\"National\">National<\/option><option value=\"International\">International<\/option><\/select><\/td><td><input name=\"rd_g2e_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g2f":"<tr data-group=\"g2f\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g2f_title[]\" type=\"text\" placeholder=\"Chapter title\" value=\"\"><\/td><td><input name=\"rd_g2f_book[]\" type=\"text\" placeholder=\"Book name\" value=\"\"><\/td><td><select name=\"rd_g2f_authorship[]\"><option value=\"\">Choose...<\/option><option value=\"Sole Author\">Sole Author<\/option><option value=\"First Author\">First Author<\/option><option value=\"Second Author or Lone Author from DU\">Second Author or Lone Author from DU<\/option><option value=\"Editor\">Editor<\/option><\/select><\/td><td><select name=\"rd_g2f_indexing[]\"><option value=\"\">Choose...<\/option><option value=\"Scopus\">Scopus<\/option><option value=\"Scopus with Web of Science IF\">Scopus with Web of Science IF<\/option><option value=\"Web of Science\">Web of Science<\/option><option value=\"Other\">Other<\/option><\/select><\/td><td><input name=\"rd_g2f_publisher[]\" type=\"text\" placeholder=\"Publisher\" value=\"\"><\/td><td><select name=\"rd_g2f_scope[]\"><option value=\"\">Choose...<\/option><option value=\"National\">National<\/option><option value=\"International\">International<\/option><\/select><\/td><td><input name=\"rd_g2f_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g3a":"<tr data-group=\"g3a\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g3a_title[]\" type=\"text\" placeholder=\"Event title\" value=\"\"><\/td><td><input name=\"rd_g3a_paper[]\" type=\"text\" placeholder=\"Paper title (if any)\" value=\"\"><\/td><td><select name=\"rd_g3a_scope[]\"><option value=\"\">Choose...<\/option><option value=\"National\">National<\/option><option value=\"International\">International<\/option><\/select><\/td><td><select name=\"rd_g3a_authorship[]\"><option value=\"\">Choose...<\/option><option value=\"Presenter\">Presenter<\/option><option value=\"Lone Author\">Lone Author<\/option><option value=\"First Author\">First Author<\/option><option value=\"Co-Author\">Co-Author<\/option><\/select><\/td><td><input name=\"rd_g3a_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g3b":"<tr data-group=\"g3b\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g3b_journal[]\" type=\"text\" placeholder=\"Journal name\" value=\"\"><\/td><td><select name=\"rd_g3b_indexing[]\"><option value=\"\">Choose...<\/option><option value=\"Scopus\">Scopus<\/option><option value=\"Scopus with Web of Science IF\">Scopus with Web of Science IF<\/option><option value=\"Web of Science\">Web of Science<\/option><option value=\"Other\">Other<\/option><option value=\"Journal with Impact Factor\">Journal with Impact Factor<\/option><\/select><\/td><td><input name=\"rd_g3b_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g3c":"<tr data-group=\"g3c\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g3c_title[]\" type=\"text\" placeholder=\"Details of the reviewed work\" value=\"\"><\/td><td><input name=\"rd_g3c_nature[]\" type=\"text\" placeholder=\"e.g. Journals or Conference Paper\" value=\"\"><\/td><td><input name=\"rd_g3c_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g3d":"<tr data-group=\"g3d\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g3d_title[]\" type=\"text\" placeholder=\"Paper title\" value=\"\"><\/td><td><select name=\"rd_g3d_authorship[]\"><option value=\"\">Choose...<\/option><option value=\"Lone Author\">Lone Author<\/option><option value=\"First Author\">First Author<\/option><option value=\"Second Author or Lone Author from DU\">Second Author or Lone Author from DU<\/option><option value=\"Co-Author\">Co-Author<\/option><\/select><\/td><td><input name=\"rd_g3d_journal[]\" type=\"text\" placeholder=\"Journal name\" value=\"\"><\/td><td><select name=\"rd_g3d_indexing[]\"><option value=\"\">Choose...<\/option><option value=\"Scopus\">Scopus<\/option><option value=\"Scopus with Web of Science IF\">Scopus with Web of Science IF<\/option><option value=\"Web of Science\">Web of Science<\/option><option value=\"Other\">Other<\/option><\/select><\/td><td><input name=\"rd_g3d_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>","g4":"<tr data-group=\"g4\"><td class=\"rd-num\">@@N@@<\/td><td><input name=\"rd_g4_title[]\" type=\"text\" placeholder=\"Activity name\" value=\"\"><\/td><td><input name=\"rd_g4_detail[]\" type=\"text\" placeholder=\"Details\" value=\"\"><\/td><td><input name=\"rd_g4_evidence[]\" type=\"text\" placeholder=\"Yes \/ document reference\" value=\"\"><\/td><td><input name=\"rd_g4_rating[]\" type=\"number\" step=\"0.5\" min=\"0\" max=\"10\" value=\"0\" class=\"rd-score-input\"><\/td><td><button type=\"button\" class=\"rd-rm\" onclick=\"rdRemove(this)\">&times;<\/button><\/td><\/tr>"};
+    var parent = {"g1a":"g1","g1b":"g1","g2a":"g2","g2b":"g2","g2c":"g2","g2d":"g2","g2e":"g2","g2f":"g2","g3a":"g3","g3b":"g3","g3c":"g3","g3d":"g3","g4":"g4"};
+    var caps = {"g1":5,"g2":3,"g3":2,"g4":1};
+
+    function rowsOf(g) {
+        var body = document.getElementById(g + 'Rows');
+        return body ? body.querySelectorAll('tr') : [];
+    }
+
+    function rawTotal(g) {
+        var sum = 0;
+        rowsOf(g).forEach(function (tr) {
+            var inp = tr.querySelector('.rd-score-input');
+            if (inp) sum += parseFloat(inp.value) || 0;
+        });
+        return sum;
+    }
+
+    function capped(g) {
+        return Math.min(rawTotal(g), caps[g]);
+    }
+
+    function recalcAll() {
+        var t = { g1: 0, g2: 0, g3: 0, g4: 0 };
+        Object.keys(parent).forEach(function (g) {
+            t[parent[g]] += rawTotal(g);
+        });
+
+        var c1 = Math.min(t.g1, caps.g1);
+        var c2 = Math.min(t.g2, caps.g2);
+        var c3 = Math.min(t.g3, caps.g3);
+        var c4 = Math.min(t.g4, caps.g4);
+        var g234 = Math.min(c2 + c3 + c4, 3);
+        var total = Math.min(c1 + g234, 5);
+
+        var g1El = document.getElementById('g1Total');
+        if (g1El) {
+            g1El.textContent = c1.toFixed(2) + ' / ' + caps.g1;
+            g1El.parentNode.classList.toggle('over', t.g1 > caps.g1);
+        }
+        [['g2', c2], ['g3', c3], ['g4', c4]].forEach(function (pair) {
+            var el = document.getElementById(pair[0] + 'Total');
+            if (!el) return;
+            el.textContent = pair[1].toFixed(2) + ' / ' + caps[pair[0]];
+            el.parentNode.classList.toggle('over', t[pair[0]] > caps[pair[0]]);
+        });
+
+        var grand = document.getElementById('cdGrandTotal');
+        if (grand) grand.textContent = total.toFixed(2) + ' / 5';
+        var bar = document.getElementById('cdFinalBar');
+        if (bar) bar.classList.toggle('over-cap', total >= 5 && (c1 + c2 + c3 + c4) > 5);
+    }
+
+    window.rdAdd = function (g) {
+        var body = document.getElementById(g + 'Rows');
+        var tpl = templates[g];
+        if (!body || !tpl) return;
+        var n = body.querySelectorAll('tr').length + 1;
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-group', g);
+        tr.innerHTML = tpl.replace('@@N@@', n);
+        body.appendChild(tr);
+        recalcAll();
+    };
+
+    window.rdRemove = function (btn) {
+        var tr = btn.closest('tr');
+        var g = tr.getAttribute('data-group');
+        tr.remove();
+        rowsOf(g).forEach(function (row, i) {
+            row.querySelector('.rd-num').textContent = i + 1;
+        });
+        recalcAll();
+    };
+
+    document.addEventListener('input', function (e) {
+        if (e.target.classList && e.target.classList.contains('rd-score-input')) recalcAll();
+    });
+
+    recalcAll();
+})();
+</script>
+
+<h2>Module 9 — Appendix D</h2><div class="card form-card">
+    <h4 class="form-card-title">Appendix D: University &amp; Community Services</h4>
+    <p class="muted form-card-desc">
+        List every University and Community service activity for the year. Ratings follow the official
+        guidelines below; each group is capped at 4 points and the appendix total at 5 points.
+    </p>
+
+        <div class="appendix-section">
+        <h4 class="appendix-section-title">A. UNIVERSITY SERVICES</h4>
+
+                <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">A1 &mdash; University Committees</span>
+                <span class="scoring-section-total">
+                    Subtotal: <span id="a1Total">0.00</span>
+                                    </span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">Chair = 1 pt, Member = 0.5 pt.</p>
+            <div id="a1Rows">
+                                                                            <div class="scoring-row" data-section="a1"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_a1_name[]" placeholder="Committee name" value="Member - University Council"><select name="svc_a1_role[]"><option value="">Role</option><option value="Chair">Chair (1 pt)</option><option value="Member" selected>Member (0.5 pt)</option></select><span class="scoring-row-score" data-auto="role">&mdash;</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                            <div class="scoring-row" data-section="a1"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_a1_name[]" placeholder="Committee name" value="Chair - Department Curriculum Committee"><select name="svc_a1_role[]"><option value="">Role</option><option value="Chair" selected>Chair (1 pt)</option><option value="Member">Member (0.5 pt)</option></select><span class="scoring-row-score" data-auto="role">&mdash;</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                                </div>
+            <button type="button" class="scoring-add-row" onclick="addRow('a1', 'Committee name')">+ Add Committee</button>
+        </div>
+                <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">A2 &mdash; College / Department Committees</span>
+                <span class="scoring-section-total">
+                    Subtotal: <span id="a2Total">0.00</span>
+                                    </span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">Chair = 0.5 pt, Member = 0.25 pt.</p>
+            <div id="a2Rows">
+                                                                            <div class="scoring-row" data-section="a2"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_a2_name[]" placeholder="Committee / responsibility" value="Course Coordinator, MEDI 214"><select name="svc_a2_role[]"><option value="">Role</option><option value="Chair" selected>Chair (0.5 pt)</option><option value="Member">Member (0.25 pt)</option></select><span class="scoring-row-score" data-auto="role">&mdash;</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                            <div class="scoring-row" data-section="a2"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_a2_name[]" placeholder="Committee / responsibility" value="Member - Program Development Team"><select name="svc_a2_role[]"><option value="">Role</option><option value="Chair">Chair (0.5 pt)</option><option value="Member" selected>Member (0.25 pt)</option></select><span class="scoring-row-score" data-auto="role">&mdash;</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                                </div>
+            <button type="button" class="scoring-add-row" onclick="addRow('a2', 'Committee / responsibility')">+ Add Committee</button>
+        </div>
+                <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">A3 &mdash; Other University Services</span>
+                <span class="scoring-section-total">
+                    Subtotal: <span id="a3Total">0.00</span>
+                     / 2 pts                </span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">0.25 pt per activity. Cap = 2 pts.</p>
+            <div id="a3Rows">
+                                                                            <div class="scoring-row" data-section="a3"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_a3_name[]" placeholder="Service description" value="Member - Advisory Council"><input type="hidden" name="svc_a3_score[]" value="0.25"><span class="scoring-row-score" data-fixed="0.25">0.25</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                                </div>
+            <button type="button" class="scoring-add-row" onclick="addRow('a3', 'Service description')">+ Add Service</button>
+        </div>
+        
+        <div class="sd-subtotal">
+            <span>Total Rating Points for University Services (max 4)</span>
+            <span id="univTotal">0.00</span>
+        </div>
+    </div>
+        <div class="appendix-section">
+        <h4 class="appendix-section-title">B. COMMUNITY SERVICES</h4>
+
+                <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">B1 &mdash; Community Services (Internal)</span>
+                <span class="scoring-section-total">
+                    Subtotal: <span id="b1Total">0.00</span>
+                                    </span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">0.5 pt per activity.</p>
+            <div id="b1Rows">
+                                                                            <div class="scoring-row" data-section="b1"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_b1_name[]" placeholder="Community service activity" value="World Diabetes Day"><input type="hidden" name="svc_b1_score[]" value="0.5"><span class="scoring-row-score" data-fixed="0.5">0.50</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                                </div>
+            <button type="button" class="scoring-add-row" onclick="addRow('b1', 'Community service activity')">+ Add Activity</button>
+        </div>
+                <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">B2 &mdash; Community Services (External)</span>
+                <span class="scoring-section-total">
+                    Subtotal: <span id="b2Total">0.00</span>
+                                    </span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">0.75 pt per activity.</p>
+            <div id="b2Rows">
+                                                                            <div class="scoring-row" data-section="b2"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_b2_name[]" placeholder="Community service activity" value="Vice President - Society for moral education"><input type="hidden" name="svc_b2_score[]" value="0.75"><span class="scoring-row-score" data-fixed="0.75">0.75</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                                </div>
+            <button type="button" class="scoring-add-row" onclick="addRow('b2', 'Community service activity')">+ Add Activity</button>
+        </div>
+                <div class="scoring-section">
+            <div class="scoring-section-header">
+                <span class="scoring-section-title">CSCEC Related Activities</span>
+                <span class="scoring-section-total">
+                    Subtotal: <span id="cscecTotal">0.00</span>
+                                    </span>
+            </div>
+            <p class="muted" style="margin:0 0 8px; font-size:11px;">0.5 pt per activity.</p>
+            <div id="cscecRows">
+                                                                            <div class="scoring-row" data-section="cscec"><span class="scoring-row-num">@@N@@</span><input type="text" name="svc_cscec_name[]" placeholder="CSCEC activity" value="Lecture: living with AI — fairness, trust &amp; responsibility"><input type="hidden" name="svc_cscec_score[]" value="0.5"><span class="scoring-row-score" data-fixed="0.5">0.50</span><button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button></div>                                                </div>
+            <button type="button" class="scoring-add-row" onclick="addRow('cscec', 'CSCEC activity')">+ Add Activity</button>
+        </div>
+        
+        <div class="sd-subtotal">
+            <span>Total Rating Points for Community Services (max 4)</span>
+            <span id="commTotal">0.00</span>
+        </div>
+    </div>
+    
+    <div class="scoring-final" id="sdFinalBar">
+        <span class="scoring-final-label">Final Rating Points for University &amp; Community Services</span>
+        <span class="scoring-final-value" id="sdGrandTotal">0.00 / 5</span>
+    </div>
+
+    <div class="appendix-section">
+        <h4 class="appendix-section-title">Supporting Evidence</h4>
+        <p class="muted" style="margin:0 0 8px; font-size:11px;">Tick the items you hold and attach the matching file (max 5MB each). Rating points are given only for duly evidenced, active participation.</p>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 18px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="invitation_appointment_email"
+                        > Invitation / appointment email                </label>
+                <input type="file" name="svc_evidence_file[invitation_appointment_email]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="appointment_or_nomination_letter"
+                        > Appointment or nomination letter                </label>
+                <input type="file" name="svc_evidence_file[appointment_or_nomination_letter]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="terms_of_reference_mandate"
+                        > Terms of reference / mandate                </label>
+                <input type="file" name="svc_evidence_file[terms_of_reference_mandate]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="meeting_agenda"
+                        > Meeting agenda                </label>
+                <input type="file" name="svc_evidence_file[meeting_agenda]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="minutes_of_meeting"
+                        checked> Minutes of meeting                </label>
+                <input type="file" name="svc_evidence_file[minutes_of_meeting]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="attendance_participation_record"
+                        > Attendance / participation record                </label>
+                <input type="file" name="svc_evidence_file[attendance_participation_record]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="event_programme_schedule"
+                        checked> Event programme / schedule                </label>
+                <input type="file" name="svc_evidence_file[event_programme_schedule]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="poster_flyer_announcement"
+                        > Poster / flyer / announcement                </label>
+                <input type="file" name="svc_evidence_file[poster_flyer_announcement]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="report_outcome_summary"
+                        > Report / outcome summary                </label>
+                <input type="file" name="svc_evidence_file[report_outcome_summary]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="certificate_appreciation_letter"
+                        > Certificate / appreciation letter                </label>
+                <input type="file" name="svc_evidence_file[certificate_appreciation_letter]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="photographs"
+                        checked> Photographs                </label>
+                <input type="file" name="svc_evidence_file[photographs]" style="max-width:150px; font-size:10px;">
+            </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                <label style="flex:1; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" name="svc_evidence[]" value="media_coverage_press_release"
+                        > Media coverage / press release                </label>
+                <input type="file" name="svc_evidence_file[media_coverage_press_release]" style="max-width:150px; font-size:10px;">
+            </div>
+                    </div>
+    </div>
+
+    <div class="appendix-notes" style="margin-top:16px;">
+        <span><strong>NOTE PLEASE:</strong></span>
+        <span><strong>1)</strong> The rating for University &amp; Community Services shall be as per the following guidelines.</span>
+        <span><strong>&nbsp;&nbsp;&nbsp;Part A1:</strong> University Committee: Chair = 1 point, Members = 0.5 point.</span>
+        <span><strong>&nbsp;&nbsp;&nbsp;Part A2:</strong> College/Department Committees: Chair = 0.5 point, Members = 0.25 point.</span>
+        <span><strong>&nbsp;&nbsp;&nbsp;Part A3:</strong> Other University Services = 0.25 point per activity.</span>
+        <span><strong>&nbsp;&nbsp;&nbsp;Part B1:</strong> Community Services (Internal) = 0.5 point per activity (the QA coordinators shall get 2 points in community service).</span>
+        <span><strong>&nbsp;&nbsp;&nbsp;Part B2:</strong> Community Services (External) = 0.75 point per activity.</span>
+        <span><strong>2)</strong> There is a maximum cap of 4 on the rating points that can be scored in any of the two groups mentioned above.</span>
+        <span><strong>3)</strong> The final rating of the faculty shall be a simple aggregate of the rating points scored by him/her in these two groups together, subject to a maximum of 5 rating points.</span>
+        <span><strong>4)</strong> All those activities for which the faculty is compensated either by way of load reduction or monetarily shall not be included for scoring rating points.</span>
+        <span><strong>5)</strong> The rating for University and Community Service claimed by the faculty shall be verified and approved by a Committee consisting of the Department Chairperson, the Assistant Dean and the Dean. For that purpose, the Committee shall refer to Appendix C and D, which is to be filled in by the faculty.</span>
+        <span><strong>6)</strong> The rating points will be given only for active participation in University and Community Service which should be duly evidenced, if requested by the committee.</span>
+    </div>
+</div>
+
+<script>
+(function () {
+    var limits = {"a1":8,"a2":8,"a3":8,"b1":8,"b2":8,"cscec":8};
+    var roleScores = {"a1":{"Chair":0,"Member":0},"a2":{"Chair":0,"Member":0}};
+    var fixedScores = {"a3":0.25,"b1":0.5,"b2":0.75,"cscec":0.5};
+    var caps = {"a3":2};
+    var sections = Object.keys(limits);
+
+    function rowsOf(k) {
+        var box = document.getElementById(k + 'Rows');
+        return box ? box.querySelectorAll('.scoring-row') : [];
+    }
+
+    function rawTotal(k) {
+        var sum = 0;
+        rowsOf(k).forEach(function (row) {
+            if (roleScores[k]) {
+                var sel = row.querySelector('select');
+                var role = sel ? sel.value : '';
+                var score = roleScores[k][role];
+                var out = row.querySelector('.scoring-row-score');
+                if (score !== undefined) {
+                    sum += score;
+                    out.textContent = score.toFixed(2);
+                } else {
+                    out.textContent = '—';
+                }
+            } else {
+                sum += fixedScores[k] || 0;
+            }
+        });
+        return sum;
+    }
+
+    function recalcAll() {
+        var totals = {};
+        sections.forEach(function (k) {
+            totals[k] = rawTotal(k);
+            var el = document.getElementById(k + 'Total');
+            if (el) {
+                var text = totals[k].toFixed(2);
+                if (caps[k]) text += ' / ' + caps[k];
+                el.textContent = text;
+                el.parentNode.classList.toggle('over', !!caps[k] && totals[k] > caps[k]);
+            }
+        });
+
+        var a3 = Math.min(totals.a3 || 0, caps.a3 || Infinity);
+        var university = Math.min((totals.a1 || 0) + (totals.a2 || 0) + a3, 4);
+        var community = Math.min((totals.b1 || 0) + (totals.b2 || 0) + (totals.cscec || 0), 4);
+        var final = Math.min(university + community, 5);
+
+        var univEl = document.getElementById('univTotal');
+        if (univEl) univEl.textContent = university.toFixed(2);
+        var commEl = document.getElementById('commTotal');
+        if (commEl) commEl.textContent = community.toFixed(2);
+        var grandEl = document.getElementById('sdGrandTotal');
+        if (grandEl) grandEl.textContent = final.toFixed(2) + ' / 5';
+        var bar = document.getElementById('sdFinalBar');
+        if (bar) bar.classList.toggle('over-cap', (university + community) > 5);
+    }
+
+    window.addRow = function (k, ph) {
+        var box = document.getElementById(k + 'Rows');
+        if (!box) return;
+        var count = box.querySelectorAll('.scoring-row').length;
+        if (count >= (limits[k] || 8)) return;
+
+        var row = document.createElement('div');
+        row.className = 'scoring-row';
+        row.setAttribute('data-section', k);
+        var html = '<span class="scoring-row-num">' + (count + 1) + '</span>';
+        html += '<input type="text" name="svc_' + k + '_name[]" placeholder="' + ph + '">';
+        if (roleScores[k]) {
+            var opts = '<option value="">Role</option>';
+            Object.keys(roleScores[k]).forEach(function (role) {
+                var label = role === 'Chair'
+                    ? (k === 'a1' ? 'Chair (1 pt)' : 'Chair (0.5 pt)')
+                    : (k === 'a1' ? 'Member (0.5 pt)' : 'Member (0.25 pt)');
+                opts += '<option value="' + role + '">' + label + '</option>';
+            });
+            html += '<select name="svc_' + k + '_role[]">' + opts + '</select>';
+            html += '<span class="scoring-row-score" data-auto="role">—</span>';
+        } else {
+            html += '<input type="hidden" name="svc_' + k + '_score[]" value="' + fixedScores[k] + '">';
+            html += '<span class="scoring-row-score" data-fixed="' + fixedScores[k] + '">'
+                + fixedScores[k].toFixed(2) + '</span>';
+        }
+        html += '<button type="button" class="scoring-row-remove" onclick="removeRow(this)">&times;</button>';
+        row.innerHTML = html;
+        box.appendChild(row);
+        renumber(k);
+        recalcAll();
+    };
+
+    window.removeRow = function (btn) {
+        var row = btn.closest('.scoring-row');
+        var k = row.getAttribute('data-section');
+        row.remove();
+        renumber(k);
+        recalcAll();
+    };
+
+    function renumber(k) {
+        rowsOf(k).forEach(function (row, i) {
+            row.querySelector('.scoring-row-num').textContent = i + 1;
+        });
+    }
+
+    document.addEventListener('change', function (e) {
+        if (e.target.matches && e.target.matches('.scoring-row select')) recalcAll();
+    });
+
+    recalcAll();
+})();
+</script>
+</body></html>
