@@ -105,26 +105,27 @@ $documentTitle = $pageMeta !== ''
         <span class="ms-icon" aria-hidden="true">menu</span>
     </button>
         <div class="nav-links" id="nav-links">
-            <a href="<?= htmlspecialchars(url('/dashboard')) ?>" class="<?= $isActive('/dashboard') ? 'active' : '' ?>" <?= $isActive('/dashboard') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">space_dashboard</span><span class="nav-label">Dashboard</span></a>
-            <a href="<?= htmlspecialchars(url('/activities')) ?>" class="<?= $isActive('/activities') ? 'active' : '' ?>" <?= $isActive('/activities') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">fact_check</span><span class="nav-label">Activities</span></a>
-            <a href="<?= htmlspecialchars(url('/playbook')) ?>" class="<?= $isActive('/playbook') ? 'active' : '' ?>" <?= $isActive('/playbook') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">menu_book</span><span class="nav-label">Playbook</span></a>
+            <a href="<?= htmlspecialchars(url('/dashboard')) ?>" title="Dashboard" class="<?= $isActive('/dashboard') ? 'active' : '' ?>" <?= $isActive('/dashboard') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">space_dashboard</span><span class="nav-label">Dashboard</span></a>
+            <a href="<?= htmlspecialchars(url('/activities')) ?>" title="Activities" class="<?= $isActive('/activities') ? 'active' : '' ?>" <?= $isActive('/activities') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">fact_check</span><span class="nav-label">Activities</span></a>
+            <a href="<?= htmlspecialchars(url('/playbook')) ?>" title="Playbook" class="<?= $isActive('/playbook') ? 'active' : '' ?>" <?= $isActive('/playbook') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">menu_book</span><span class="nav-label">Playbook</span></a>
             <?php if (in_array($user['role_name'], ['Admin', 'Dean', 'SuperAdmin'], true)): ?>
-                <a href="<?= htmlspecialchars(url('/reports/annual')) ?>" class="<?= $isActive('/reports') ? 'active' : '' ?>" <?= $isActive('/reports') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">assessment</span><span class="nav-label">Reports</span></a>
+                <a href="<?= htmlspecialchars(url('/reports/annual')) ?>" title="Reports" class="<?= $isActive('/reports') ? 'active' : '' ?>" <?= $isActive('/reports') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">assessment</span><span class="nav-label">Reports</span></a>
             <?php endif; ?>
             <?php if (in_array($user['role_name'], ['HOD', 'Admin', 'Dean', 'SuperAdmin'], true)): ?>
-                <a href="<?= htmlspecialchars(url('/secretariat')) ?>" class="<?= $isActive('/secretariat') ? 'active' : '' ?>" <?= $isActive('/secretariat') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">fact_check</span><span class="nav-label">Secretariat</span></a>
+                <a href="<?= htmlspecialchars(url('/secretariat')) ?>" title="Secretariat" class="<?= $isActive('/secretariat') ? 'active' : '' ?>" <?= $isActive('/secretariat') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">fact_check</span><span class="nav-label">Secretariat</span></a>
             <?php endif; ?>
             <?php if (in_array($user['role_name'], ['HOD', 'Dean', 'Admin', 'HR', 'SuperAdmin'], true)): ?>
-                <a href="<?= htmlspecialchars(url('/afar/summary')) ?>" class="<?= $isActive('/afar') ? 'active' : '' ?>" <?= $isActive('/afar') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">assignment</span><span class="nav-label">AFAR Summary</span></a>
+                <a href="<?= htmlspecialchars(url('/afar/summary')) ?>" title="AFAR Summary" class="<?= $isActive('/afar') ? 'active' : '' ?>" <?= $isActive('/afar') ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">assignment</span><span class="nav-label">AFAR Summary</span></a>
             <?php endif; ?>
             <?php if (in_array($user['role_name'], ['Admin', 'SuperAdmin'], true)): ?>
                 <?php $adminActive = $isActive('/academic-years') || $isActive('/admin/'); ?>
                 <details class="nav-dd" id="admin-dd">
-                    <summary class="<?= $adminActive ? 'active' : '' ?>" <?= $adminActive ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">settings_suggest</span><span class="nav-label">Administration</span><span class="dd-caret" aria-hidden="true">&#9662;</span></summary>
+                    <summary class="<?= $adminActive ? 'active' : '' ?>" title="Administration" <?= $adminActive ? 'aria-current="page"' : '' ?>><span class="ms-icon" aria-hidden="true">settings_suggest</span><span class="nav-label">Administration</span><span class="dd-caret" aria-hidden="true">&#9662;</span></summary>
                     <div class="nav-dd-menu" role="menu" aria-label="Administration">
                          <a href="<?= htmlspecialchars(url('/academic-years')) ?>" class="<?= $isActive('/academic-years') ? 'active' : '' ?>" <?= $isActive('/academic-years') ? 'aria-current="page"' : '' ?> role="menuitem"><span class="ms-icon" aria-hidden="true">calendar_month</span>Academic Years</a>
                          <a href="<?= htmlspecialchars(url('/admin/users')) ?>" class="<?= $isActive('/admin/users') ? 'active' : '' ?>" <?= $isActive('/admin/users') ? 'aria-current="page"' : '' ?> role="menuitem"><span class="ms-icon" aria-hidden="true">group</span>Users</a>
                          <a href="<?= htmlspecialchars(url('/admin/departments')) ?>" class="<?= $isActive('/admin/departments') ? 'active' : '' ?>" <?= $isActive('/admin/departments') ? 'aria-current="page"' : '' ?> role="menuitem"><span class="ms-icon" aria-hidden="true">apartment</span>Departments</a>
+                         <a href="<?= htmlspecialchars(url('/admin/settings')) ?>" class="<?= $isActive('/admin/settings') ? 'active' : '' ?>" <?= $isActive('/admin/settings') ? 'aria-current="page"' : '' ?> role="menuitem"><span class="ms-icon" aria-hidden="true">tune</span>Settings</a>
                     </div>
                 </details>
             <?php endif; ?>
@@ -139,11 +140,38 @@ $documentTitle = $pageMeta !== ''
                     <span class="nav-notif-badge" aria-hidden="true"><?= $unreadCount > 99 ? '99+' : $unreadCount ?></span>
                 <?php endif; ?>
             </a>
-            <div class="nav-user-divider" aria-hidden="true"></div>
-            <span class="nav-user-name" title="<?= htmlspecialchars((string)$user['full_name']) ?>"><?= htmlspecialchars((string)$user['full_name']) ?></span>
-            <span class="role-pill" title="Current role"><?= htmlspecialchars(AuthService::roleLabel($user['role_name'])) ?></span>
-            <a href="<?= htmlspecialchars(url('/profile')) ?>" class="nav-user-link" title="Profile"><span class="ms-icon" aria-hidden="true">person</span><span class="nav-label">Profile</span></a>
-            <a href="<?= htmlspecialchars(url('/logout')) ?>" class="nav-user-link nav-user-logout" title="Sign out"><span class="ms-icon" aria-hidden="true">logout</span><span class="nav-label">Logout</span></a>
+            <?php
+            // Avatar initials for the account chip (first letter of the first
+            // two name words), so the bar can drop the full name at narrow
+            // widths without losing identity.
+            $navNameParts = array_values(array_filter(explode(' ', trim((string)$user['full_name']))));
+            $navInitials = '';
+            foreach (array_slice($navNameParts, 0, 2) as $navPart) {
+                $navInitials .= mb_strtoupper(mb_substr($navPart, 0, 1));
+            }
+            if ($navInitials === '') { $navInitials = '?'; }
+            $navFullName  = (string)$user['full_name'];
+            $navRoleLabel = AuthService::roleLabel($user['role_name']);
+            ?>
+            <details class="nav-dd" id="user-dd">
+                <summary class="nav-user-chip" title="<?= htmlspecialchars($navFullName) ?> — <?= htmlspecialchars($navRoleLabel) ?>" aria-haspopup="menu">
+                    <span class="nav-avatar" aria-hidden="true"><?= htmlspecialchars($navInitials) ?></span>
+                    <span class="nav-user-meta">
+                        <span class="nav-user-name"><?= htmlspecialchars($navFullName) ?></span>
+                        <span class="role-pill" title="Current role"><?= htmlspecialchars($navRoleLabel) ?></span>
+                    </span>
+                    <span class="dd-caret" aria-hidden="true">&#9662;</span>
+                </summary>
+                <div class="nav-dd-menu nav-dd-right" role="menu" aria-label="Account">
+                    <div class="dd-head">
+                        <span class="dd-head-name"><?= htmlspecialchars($navFullName) ?></span>
+                        <span class="dd-head-sub"><?= htmlspecialchars($navRoleLabel) ?></span>
+                    </div>
+                    <hr class="dd-sep">
+                    <a href="<?= htmlspecialchars(url('/profile')) ?>" role="menuitem"><span class="ms-icon" aria-hidden="true">person</span>Profile</a>
+                    <a href="<?= htmlspecialchars(url('/logout')) ?>" class="nav-user-logout" role="menuitem"><span class="ms-icon" aria-hidden="true">logout</span>Sign out</a>
+                </div>
+            </details>
         </div>
 </nav>
 <?php endif; ?>

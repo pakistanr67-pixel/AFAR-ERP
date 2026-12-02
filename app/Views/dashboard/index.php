@@ -8,12 +8,62 @@ $rejectedCount   = (int)($statusCounts['rejected'] ?? 0);
 $inReviewCount   = $submittedCount + $hodApprovedCount;
 $notificationCount = count($notifications);
 
-$typeColors = ['#6366f1','#f59e0b','#10b981','#3b82f6','#ec4899','#14b8a6','#f97316','#8b5cf6','#06b6d4','#a3e635'];
+/* ------------------------------------------------------------------
+   Chart palettes.
+
+   $statusColors / $statusBorder are the five status *solid* tokens from
+   public/css/app.css (--neutral, --info, --warning, --success, --danger),
+   so a chart bar, its status pill and its metric card are always the same
+   hex. JS paints the fill at 80% alpha and the border at full strength;
+   every value clears 3:1 against both the white and the dark chart card.
+
+   $typeColors is a categorical set built from the brand navy + accent teal
+   and the status colours, ordered so neighbouring bars differ on the
+   blue/yellow axis that deuteran/protan viewers keep (Okabe-Ito structure).
+   Each step sits in the luminance window that reads on white AND on the
+   dark #17203a surface. This replaces the old 10-hue rainbow, whose lime
+   #a3e635 was 1.5:1 on white and whose indigo fought the navy brand.
+   ------------------------------------------------------------------ */
+$statusColors = ['#64748b', '#2563eb', '#d97706', '#059669', '#dc2626'];
+$statusBorder = $statusColors;
+
+$typeColors = [
+    '#1f6fb5', //  1 navy   (brand)
+    '#d97706', //  2 amber  (warning)
+    '#0f8f94', //  3 teal   (accent)
+    '#cc79a7', //  4 mauve
+    '#0284c7', //  5 sky
+    '#d55e00', //  6 vermillion
+    '#059669', //  7 green  (success)
+    '#a16207', //  8 ochre
+    '#8b5cf6', //  9 violet
+    '#c2410c', // 10 burnt orange
+];
+
+/* Quick Actions for the third analytics card. Same routes and the same role
+   gates as the top nav (see layouts/header.php), so a shortcut can never
+   point at a screen the signed-in role is not allowed to open. */
+$quickActions = [
+    ['icon' => 'fact_check', 'label' => 'Activities', 'hint' => 'Track every record',    'href' => url('/activities')],
+    ['icon' => 'menu_book',  'label' => 'Playbook',    'hint' => 'Guides and appendices', 'href' => url('/playbook')],
+];
+if ($user['role_name'] === 'Faculty') {
+    $quickActions[] = ['icon' => 'note_add', 'label' => 'New Submission', 'hint' => 'Start an AFAR appendix', 'href' => url('/activities/modules')];
+}
+if (in_array($user['role_name'], ['Admin', 'Dean', 'SuperAdmin'], true)) {
+    $quickActions[] = ['icon' => 'assessment', 'label' => 'Annual Report', 'hint' => 'Year-end AFAR output', 'href' => url('/reports/annual')];
+}
+if (in_array($user['role_name'], ['HOD', 'Admin', 'Dean', 'SuperAdmin'], true)) {
+    $quickActions[] = ['icon' => 'event_note', 'label' => 'Secretariat', 'hint' => 'Meeting decisions', 'href' => url('/secretariat')];
+}
+if (in_array($user['role_name'], ['HOD', 'Dean', 'Admin', 'HR', 'SuperAdmin'], true)) {
+    $quickActions[] = ['icon' => 'assignment', 'label' => 'AFAR Summary', 'hint' => 'Institution roll-up', 'href' => url('/afar/summary')];
+}
+$quickActions[] = ['icon' => 'notifications', 'label' => 'Notifications', 'hint' => 'Approval updates', 'href' => url('/notifications')];
+$quickActions = array_slice($quickActions, 0, 5);
 $statusLabels = ['Draft', 'Submitted', 'HODiv Approved', 'Admin Approved', 'Revision Requested'];
 $statusValues = [$draftCount, $submittedCount, $hodApprovedCount, $approvedCount, $rejectedCount];
 $statusKeys   = ['draft', 'submitted', 'hod_approved', 'admin_approved', 'rejected'];
-$statusColors = ['#94a3b8', '#3b82f6', '#f59e0b', '#10b981', '#ef4444'];
-$statusBorder = ['#64748b', '#2563eb', '#d97706', '#059669', '#dc2626'];
 $typeLabels = array_column($typeBreakdown, 'label');
 $typeValues = array_map('intval', array_column($typeBreakdown, 'total'));
 
@@ -84,170 +134,210 @@ $roleConfig = match($user['role_name']) {
 
 <!-- Dashboard Hero -->
 <div class="dash-hero">
-    <span class="page-kicker"><?= htmlspecialchars(\App\Services\AuthService::roleLabel($user['role_name'])) ?> Dashboard</span>
-    <h1>Welcome back, <?= htmlspecialchars(explode(' ', $user['full_name'])[0]) ?></h1>
-    <p><?= htmlspecialchars($roleConfig['welcomeSub']) ?></p>
-    <?php if ($roleConfig['pendingCount'] > 0): ?>
-        <div class="dash-pending-alert">
-            <span class="pending-count"><?= $roleConfig['pendingCount'] ?></span>
-            <span class="pending-text"><?= htmlspecialchars($roleConfig['pendingLabel']) ?><br><small style="opacity:0.8;"><?= htmlspecialchars($roleConfig['actionLabel']) ?></small></span>
-        </div>
-    <?php endif; ?>
-    <div class="hero-actions" style="margin-top:16px;">
-        <a class="btn" href="<?= htmlspecialchars(url('/activities')) ?>">View All Activities</a>
-        <?php if ($user['role_name'] === 'Faculty'): ?>
-            <a class="btn" href="<?= htmlspecialchars(url('/activities/modules')) ?>">New Submission</a>
-        <?php endif; ?>
-        <?php if (in_array($user['role_name'], ['Admin', 'Dean', 'SuperAdmin'], true)): ?>
-            <a class="btn" href="<?= htmlspecialchars(url('/reports/annual')) ?>">Annual Report</a>
-        <?php endif; ?>
+    <div class="hero-copy">
+        <span class="page-kicker"><?= htmlspecialchars(\App\Services\AuthService::roleLabel($user['role_name'])) ?> Dashboard</span>
+        <h1>Welcome back, <?= htmlspecialchars(explode(' ', $user['full_name'])[0]) ?></h1>
+        <p><?= htmlspecialchars($roleConfig['welcomeSub']) ?></p>
+        <div class="dash-freshness">Data as of <?= date('M j, Y g:i A') ?> (Oman Standard Time)</div>
     </div>
-    <div class="dash-freshness">Data as of <?= date('M j, Y g:i A') ?> (Oman Standard Time)</div>
+    <div class="hero-aside">
+        <?php if ($roleConfig['pendingCount'] > 0): ?>
+            <div class="dash-pending-alert">
+                <span class="pending-count"><?= $roleConfig['pendingCount'] ?></span>
+                <span class="pending-text"><?= htmlspecialchars($roleConfig['pendingLabel']) ?><br><small><?= htmlspecialchars($roleConfig['actionLabel']) ?></small></span>
+            </div>
+        <?php endif; ?>
+        <div class="hero-actions">
+            <a class="btn" href="<?= htmlspecialchars(url('/activities')) ?>">View All Activities</a>
+            <?php if ($user['role_name'] === 'Faculty'): ?>
+                <a class="btn" href="<?= htmlspecialchars(url('/activities/modules')) ?>">New Submission</a>
+            <?php endif; ?>
+            <?php if (in_array($user['role_name'], ['Admin', 'Dean', 'SuperAdmin'], true)): ?>
+                <a class="btn" href="<?= htmlspecialchars(url('/reports/annual')) ?>">Annual Report</a>
+            <?php endif; ?>
+        </div>
+    </div>
 </div>
 
-<!-- SLA / Aging Panel -->
-<div class="sla-strip">
-    <div class="sla-item">
-        <span class="sla-label">Queue Status</span>
-        <?php
-        $queueLabel = [
-            'submitted' => 'Submitted',
-            'hod_approved' => 'HODiv Approved',
-            'admin_approved' => 'Admin Approved',
-            'draft' => 'Draft',
-            'rejected' => 'Revision Requested',
-        ][$slaQueueStatus] ?? ucwords(str_replace('_', ' ', $slaQueueStatus));
-        ?>
-        <span class="sla-value"><?= htmlspecialchars($queueLabel) ?></span>
+<!-- ============================ Overview ============================ -->
+<div class="dash-section">
+    <div class="dash-section-head">
+        <div>
+            <h2>Overview</h2>
+            <p><?= htmlspecialchars($roleConfig['scope']) ?></p>
+        </div>
+        <span class="dash-section-tag"><span class="ms-icon" aria-hidden="true">database</span>Live</span>
     </div>
-    <div class="sla-item">
-        <span class="sla-label">In Queue</span>
-        <span class="sla-value"><?= (int)$sla['total'] ?></span>
+
+    <!-- Metric Cards -->
+    <div class="dash-metrics">
+        <div class="metric-card clr-brand" onclick="drillByStatus('', 'All Activities', true)" title="View all">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">analytics</span></span>
+            <div class="metric-num"><?= $totalActivities ?></div>
+            <div class="metric-lbl"><?= $user['role_name'] === 'Faculty' ? 'My Activities' : 'Total Activities' ?></div>
+        </div>
+        <?php if ($user['role_name'] === 'Faculty'): ?>
+        <div class="metric-card clr-gray" onclick="drillByStatus('draft','Draft')" title="View drafts">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">edit_note</span></span>
+            <div class="metric-num"><?= $draftCount ?></div>
+            <div class="metric-lbl">Drafts</div>
+        </div>
+        <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Submitted')" title="Submitted for HODiv review">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">send</span></span>
+            <div class="metric-num"><?= $submittedCount ?></div>
+            <div class="metric-lbl">Submitted</div>
+        </div>
+        <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Admin Approved')" title="Fully approved">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">verified</span></span>
+            <div class="metric-num"><?= $approvedCount ?></div>
+            <div class="metric-lbl">Fully Approved</div>
+        </div>
+        <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="Revision Requested">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">rate_review</span></span>
+            <div class="metric-num"><?= $rejectedCount ?></div>
+            <div class="metric-lbl">Revision Req.</div>
+        </div>
+        <?php elseif ($user['role_name'] === 'HOD'): ?>
+        <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Pending HODiv Review')" title="Awaiting your review">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">fact_check</span></span>
+            <div class="metric-num"><?= $submittedCount ?></div>
+            <div class="metric-lbl">Awaiting Review</div>
+        </div>
+        <div class="metric-card clr-amber" onclick="drillByStatus('hod_approved','HODiv Approved')" title="Approved by you">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">task_alt</span></span>
+            <div class="metric-num"><?= $hodApprovedCount ?></div>
+            <div class="metric-lbl">HODiv Approved</div>
+        </div>
+        <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Fully Approved')" title="Fully approved">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">verified</span></span>
+            <div class="metric-num"><?= $approvedCount ?></div>
+            <div class="metric-lbl">Fully Approved</div>
+        </div>
+        <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="Revision Requested">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">rate_review</span></span>
+            <div class="metric-num"><?= $rejectedCount ?></div>
+            <div class="metric-lbl">Revision Req.</div>
+        </div>
+        <?php elseif ($user['role_name'] === 'Dean'): ?>
+        <div class="metric-card clr-amber" onclick="drillByStatus('hod_approved','Needs Dean Approval')" title="Awaiting your approval">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">pending_actions</span></span>
+            <div class="metric-num"><?= $hodApprovedCount ?></div>
+            <div class="metric-lbl">Needs Approval</div>
+        </div>
+        <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Submitted')" title="Submitted by faculty">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">send</span></span>
+            <div class="metric-num"><?= $submittedCount ?></div>
+            <div class="metric-lbl">Pending HODiv</div>
+        </div>
+        <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Fully Approved')" title="Fully approved">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">verified</span></span>
+            <div class="metric-num"><?= $approvedCount ?></div>
+            <div class="metric-lbl">Fully Approved</div>
+        </div>
+        <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="Revision Requested">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">rate_review</span></span>
+            <div class="metric-num"><?= $rejectedCount ?></div>
+            <div class="metric-lbl">Revision Req.</div>
+        </div>
+        <?php else: ?>
+        <div class="metric-card clr-gray" onclick="drillByStatus('draft','Draft')" title="View drafts">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">edit_note</span></span>
+            <div class="metric-num"><?= $draftCount ?></div>
+            <div class="metric-lbl">Drafts</div>
+        </div>
+        <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Submitted')" title="View submitted">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">send</span></span>
+            <div class="metric-num"><?= $submittedCount ?></div>
+            <div class="metric-lbl">Submitted</div>
+        </div>
+        <div class="metric-card clr-amber" onclick="drillByStatus('hod_approved','HODiv Approved')" title="Needs final approval">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">pending_actions</span></span>
+            <div class="metric-num"><?= $hodApprovedCount ?></div>
+            <div class="metric-lbl">HODiv Approved</div>
+        </div>
+        <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Admin Approved')" title="View approved">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">verified</span></span>
+            <div class="metric-num"><?= $approvedCount ?></div>
+            <div class="metric-lbl">Admin Approved</div>
+        </div>
+        <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="View revision requests">
+            <span class="metric-icon"><span class="ms-icon" aria-hidden="true">rate_review</span></span>
+            <div class="metric-num"><?= $rejectedCount ?></div>
+            <div class="metric-lbl">Revision Req.</div>
+        </div>
+        <?php endif; ?>
     </div>
-    <div class="sla-item clr-watch">
-        <span class="sla-label">Reviewing (36h+)</span>
-        <span class="sla-value"><?= (int)$sla['warning'] ?></span>
-    </div>
-    <div class="sla-item clr-overdue">
-        <span class="sla-label">Overdue (72h+)</span>
-        <span class="sla-value"><?= (int)$sla['overdue'] ?></span>
+
+    <!-- SLA / Aging Panel -->
+    <div class="sla-strip" role="group" aria-label="Review queue health">
+        <div class="sla-item">
+            <span class="sla-label">Queue Status</span>
+            <?php
+            $queueLabel = [
+                'submitted' => 'Submitted',
+                'hod_approved' => 'HODiv Approved',
+                'admin_approved' => 'Admin Approved',
+                'draft' => 'Draft',
+                'rejected' => 'Revision Requested',
+            ][$slaQueueStatus] ?? ucwords(str_replace('_', ' ', $slaQueueStatus));
+            ?>
+            <span class="sla-value"><?= htmlspecialchars($queueLabel) ?></span>
+        </div>
+        <div class="sla-item">
+            <span class="sla-label">In Queue</span>
+            <span class="sla-value"><?= (int)$sla['total'] ?></span>
+        </div>
+        <div class="sla-item clr-watch">
+            <span class="sla-label">Reviewing (36h+)</span>
+            <span class="sla-value"><?= (int)$sla['warning'] ?></span>
+        </div>
+        <div class="sla-item clr-overdue">
+            <span class="sla-label">Overdue (72h+)</span>
+            <span class="sla-value"><?= (int)$sla['overdue'] ?></span>
+        </div>
     </div>
 </div>
 
 <!-- Filters -->
 <div class="dash-filter-bar">
-    <div>
-        <label>Status</label>
-        <select id="filter-status">
-            <option value="">All Statuses</option>
-            <option value="draft">Draft</option>
-            <option value="submitted">Submitted</option>
-            <option value="hod_approved">HODiv Approved</option>
-            <option value="admin_approved">Admin Approved</option>
-            <option value="rejected">Revision Requested</option>
-        </select>
+    <div class="filter-bar-head">
+        <span class="filter-bar-title"><span class="ms-icon" aria-hidden="true">tune</span>Filters</span>
+        <span id="filter-indicator"></span>
     </div>
-    <div>
-        <label>Module / Type</label>
-        <select id="filter-type">
-            <option value="">All Modules</option>
-            <?php foreach ($activityTypes as $at): ?>
-                <option value="<?= (int)$at['id'] ?>"><?= htmlspecialchars($at['name']) ?></option>
-            <?php endforeach; ?>
-        </select>
+    <div class="filter-fields">
+        <div class="filter-field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="draft">Draft</option>
+                <option value="submitted">Submitted</option>
+                <option value="hod_approved">HODiv Approved</option>
+                <option value="admin_approved">Admin Approved</option>
+                <option value="rejected">Revision Requested</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="filter-type">Module / Type</label>
+            <select id="filter-type">
+                <option value="">All Modules</option>
+                <?php foreach ($activityTypes as $at): ?>
+                    <option value="<?= (int)$at['id'] ?>"><?= htmlspecialchars($at['name']) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="filter-from">From Date</label>
+            <input type="date" id="filter-from">
+        </div>
+        <div class="filter-field">
+            <label for="filter-to">To Date</label>
+            <input type="date" id="filter-to">
+        </div>
+        <div class="filter-actions">
+            <button class="filter-btn" onclick="applyFilters()">Apply Filters</button>
+            <button class="filter-btn reset" onclick="resetFilters()">Reset</button>
+        </div>
     </div>
-    <div>
-        <label>From Date</label>
-        <input type="date" id="filter-from">
-    </div>
-    <div>
-        <label>To Date</label>
-        <input type="date" id="filter-to">
-    </div>
-    <button class="filter-btn" onclick="applyFilters()">Apply Filters</button>
-    <button class="filter-btn reset" onclick="resetFilters()">Reset</button>
-    <span id="filter-indicator" style="font-size:12px;color:var(--surface-muted);align-self:center;"></span>
-</div>
-
-<!-- Metric Cards -->
-<div class="dash-metrics">
-    <div class="metric-card clr-brand" onclick="drillByStatus('', 'All Activities', true)" title="View all">
-        <div class="metric-num"><?= $totalActivities ?></div>
-        <div class="metric-lbl"><?= $user['role_name'] === 'Faculty' ? 'My Activities' : 'Total Activities' ?></div>
-    </div>
-    <?php if ($user['role_name'] === 'Faculty'): ?>
-    <div class="metric-card clr-gray" onclick="drillByStatus('draft','Draft')" title="View drafts">
-        <div class="metric-num"><?= $draftCount ?></div>
-        <div class="metric-lbl">Drafts</div>
-    </div>
-    <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Submitted')" title="Submitted for HODiv review">
-        <div class="metric-num"><?= $submittedCount ?></div>
-        <div class="metric-lbl">Submitted</div>
-    </div>
-    <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Admin Approved')" title="Fully approved">
-        <div class="metric-num"><?= $approvedCount ?></div>
-        <div class="metric-lbl">Fully Approved</div>
-    </div>
-    <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="Revision Requested">
-        <div class="metric-num"><?= $rejectedCount ?></div>
-        <div class="metric-lbl">Revision Req.</div>
-    </div>
-    <?php elseif ($user['role_name'] === 'HOD'): ?>
-    <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Pending HODiv Review')" title="Awaiting your review">
-        <div class="metric-num"><?= $submittedCount ?></div>
-        <div class="metric-lbl">Awaiting Review</div>
-    </div>
-    <div class="metric-card clr-amber" onclick="drillByStatus('hod_approved','HODiv Approved')" title="Approved by you">
-        <div class="metric-num"><?= $hodApprovedCount ?></div>
-        <div class="metric-lbl">HODiv Approved</div>
-    </div>
-    <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Fully Approved')" title="Fully approved">
-        <div class="metric-num"><?= $approvedCount ?></div>
-        <div class="metric-lbl">Fully Approved</div>
-    </div>
-    <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="Revision Requested">
-        <div class="metric-num"><?= $rejectedCount ?></div>
-        <div class="metric-lbl">Revision Req.</div>
-    </div>
-    <?php elseif ($user['role_name'] === 'Dean'): ?>
-    <div class="metric-card clr-amber" onclick="drillByStatus('hod_approved','Needs Dean Approval')" title="Awaiting your approval">
-        <div class="metric-num"><?= $hodApprovedCount ?></div>
-        <div class="metric-lbl">Needs Approval</div>
-    </div>
-    <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Submitted')" title="Submitted by faculty">
-        <div class="metric-num"><?= $submittedCount ?></div>
-        <div class="metric-lbl">Pending HODiv</div>
-    </div>
-    <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Fully Approved')" title="Fully approved">
-        <div class="metric-num"><?= $approvedCount ?></div>
-        <div class="metric-lbl">Fully Approved</div>
-    </div>
-    <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="Revision Requested">
-        <div class="metric-num"><?= $rejectedCount ?></div>
-        <div class="metric-lbl">Revision Req.</div>
-    </div>
-    <?php else: ?>
-    <div class="metric-card clr-gray" onclick="drillByStatus('draft','Draft')" title="View drafts">
-        <div class="metric-num"><?= $draftCount ?></div>
-        <div class="metric-lbl">Drafts</div>
-    </div>
-    <div class="metric-card clr-blue" onclick="drillByStatus('submitted','Submitted')" title="View submitted">
-        <div class="metric-num"><?= $submittedCount ?></div>
-        <div class="metric-lbl">Submitted</div>
-    </div>
-    <div class="metric-card clr-amber" onclick="drillByStatus('hod_approved','HODiv Approved')" title="Needs final approval">
-        <div class="metric-num"><?= $hodApprovedCount ?></div>
-        <div class="metric-lbl">HODiv Approved</div>
-    </div>
-    <div class="metric-card clr-green" onclick="drillByStatus('admin_approved','Admin Approved')" title="View approved">
-        <div class="metric-num"><?= $approvedCount ?></div>
-        <div class="metric-lbl">Admin Approved</div>
-    </div>
-    <div class="metric-card clr-red" onclick="drillByStatus('rejected','Revision Requested')" title="View revision requests">
-        <div class="metric-num"><?= $rejectedCount ?></div>
-        <div class="metric-lbl">Revision Req.</div>
-    </div>
-    <?php endif; ?>
 </div>
 
 <?php if (in_array($user['role_name'], ['Secretary', 'HOD'], true) && !empty($appendixAByFaculty)): ?>
@@ -372,95 +462,126 @@ $roleConfig = match($user['role_name']) {
 </div>
 <?php endif; ?>
 
-<!-- Charts + Notifications Grid -->
-<div class="dash-top-row">
-    <div class="chart-card">
-        <h3><?= htmlspecialchars($roleConfig['chartTitle']) ?></h3>
-        <p><?= htmlspecialchars($roleConfig['chartSubtitle']) ?></p>
-        <div class="chart-wrapper">
-            <canvas id="statusChart"></canvas>
+<!-- ============================ Analytics ============================ -->
+<div class="dash-section">
+    <div class="dash-section-head">
+        <div>
+            <h2>Analytics</h2>
+            <p>Approval pipeline, record distribution and submission trends. Select any chart element to drill into the matching records.</p>
         </div>
     </div>
-    <div class="chart-card">
-        <h3>Approved Work by Appendix</h3>
-        <p>Fully approved records by AFAR appendix. Click a bar to drill into details.</p>
-        <div class="chart-wrapper">
-            <canvas id="typeChart"></canvas>
-        </div>
-    </div>
-    </div>
-    <?php if ($user['role_name'] === 'HOD' && !empty($pendingForHod)): ?>
-    <div class="quick-review-card">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <h3>Quick Review</h3>
-            <a href="<?= htmlspecialchars(url('/activities')) ?>" style="font-size:13px; font-weight:600;">View All &rarr;</a>
-        </div>
-        <p>Pending submissions awaiting your decision.</p>
-        <?php foreach ($pendingForHod as $item): ?>
-            <div class="quick-review-item">
-                <div class="qr-info">
-                    <strong><?= htmlspecialchars($item['faculty_name']) ?></strong>
-                    <span class="qr-title"><?= htmlspecialchars($item['title']) ?></span>
-                    <span class="qr-meta"><?= htmlspecialchars($item['activity_type_name']) ?> &middot; <?= (int)$item['hours_pending'] ?>h in queue</span>
-                </div>
-                <a class="qr-action" href="<?= htmlspecialchars(url('/activities/' . (int)$item['id'])) ?>">Review &rarr;</a>
+
+    <!-- Approval pipeline + activity feed -->
+    <div class="dash-row dash-row-2-1">
+        <div class="chart-card">
+            <h3><?= htmlspecialchars($roleConfig['chartTitle']) ?></h3>
+            <p><?= htmlspecialchars($roleConfig['chartSubtitle']) ?></p>
+            <div class="chart-wrapper">
+                <canvas id="statusChart"></canvas>
             </div>
-        <?php endforeach; ?>
-    </div>
-    <?php else: ?>
-    <div class="notif-card">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <h3>Recent Notifications</h3>
-            <a href="<?= htmlspecialchars(url('/notifications')) ?>" style="font-size:13px; font-weight:600;">View All &rarr;</a>
         </div>
-        <p>System alerts and approval updates.</p>
-        <?php if (empty($notifications)): ?>
-            <div class="empty-state" style="padding:32px 0;">
-                All caught up. No unread notifications.
+        <?php if ($user['role_name'] === 'HOD' && !empty($pendingForHod)): ?>
+        <div class="quick-review-card side-panel">
+            <div class="panel-head">
+                <h3>Quick Review</h3>
+                <a href="<?= htmlspecialchars(url('/activities')) ?>">View All &rarr;</a>
             </div>
-        <?php else: ?>
-            <?php foreach ($notifications as $n): ?>
-                <div class="notif-item">
-                    <div class="notif-dot"></div>
-                    <div class="notif-text">
-                        <strong><?= htmlspecialchars($n['title']) ?></strong>
-                        <span><?= htmlspecialchars($n['message']) ?></span>
+            <p>Pending submissions awaiting your decision.</p>
+            <div class="qr-list">
+                <?php foreach ($pendingForHod as $item): ?>
+                    <div class="quick-review-item">
+                        <div class="qr-info">
+                            <strong><?= htmlspecialchars($item['faculty_name']) ?></strong>
+                            <span class="qr-title"><?= htmlspecialchars($item['title']) ?></span>
+                            <span class="qr-meta"><?= htmlspecialchars($item['activity_type_name']) ?> &middot; <?= (int)$item['hours_pending'] ?>h in queue</span>
+                        </div>
+                        <a class="qr-action" href="<?= htmlspecialchars(url('/activities/' . (int)$item['id'])) ?>">Review &rarr;</a>
                     </div>
-                </div>
-            <?php endforeach; ?>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php else: ?>
+        <div class="notif-card side-panel">
+            <div class="panel-head">
+                <h3>Recent Notifications</h3>
+                <a href="<?= htmlspecialchars(url('/notifications')) ?>">View All &rarr;</a>
+            </div>
+            <p>System alerts and approval updates.</p>
+            <div class="notif-list">
+                <?php if (empty($notifications)): ?>
+                    <div class="empty-state">
+                        All caught up. No unread notifications.
+                    </div>
+                <?php else: ?>
+                    <?php foreach ($notifications as $n): ?>
+                        <div class="notif-item">
+                            <div class="notif-dot"></div>
+                            <div class="notif-text">
+                                <strong><?= htmlspecialchars($n['title']) ?></strong>
+                                <span><?= htmlspecialchars($n['message']) ?></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+        </div>
         <?php endif; ?>
     </div>
-    <?php endif; ?>
-</div>
 
-<?php if (!empty($departmentBreakdown) || ($user['role_name'] === 'HOD' && !empty($facultyBreakdown))): ?>
-<div class="dash-bottom-row">
-    <?php if (!empty($departmentBreakdown)): ?>
-    <div class="chart-card">
-        <h3>Approved Work by Department</h3>
-        <p>Fully approved activity volume per department.</p>
-        <div class="chart-wrapper">
-            <canvas id="deptChart"></canvas>
+    <!-- Distribution charts: appendix | department | quick actions -->
+    <div class="dash-row dash-row-3">
+        <div class="chart-card">
+            <h3>Approved Work by Appendix</h3>
+            <p>Fully approved records by AFAR appendix. Click a bar to drill into details.</p>
+            <div class="chart-wrapper">
+                <canvas id="typeChart"></canvas>
+            </div>
+        </div>
+        <?php if (!empty($departmentBreakdown)): ?>
+        <div class="chart-card">
+            <h3>Approved Work by Department</h3>
+            <p>Fully approved activity volume per department.</p>
+            <div class="chart-wrapper">
+                <canvas id="deptChart"></canvas>
+            </div>
+        </div>
+        <?php endif; ?>
+        <div class="qa-card">
+            <h3>Quick Actions</h3>
+            <p>Jump straight to the screens you use most.</p>
+            <div class="qa-list">
+                <?php foreach ($quickActions as $qa): ?>
+                    <a class="qa-item" href="<?= htmlspecialchars($qa['href']) ?>">
+                        <span class="qa-icon"><span class="ms-icon" aria-hidden="true"><?= htmlspecialchars($qa['icon']) ?></span></span>
+                        <span class="qa-text">
+                            <strong><?= htmlspecialchars($qa['label']) ?></strong>
+                            <small><?= htmlspecialchars($qa['hint']) ?></small>
+                        </span>
+                        <span class="qa-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
         </div>
     </div>
-    <?php endif; ?>
-    <?php if ($user['role_name'] === 'HOD' && !empty($facultyBreakdown)): ?>
-    <div class="chart-card">
-        <h3>Faculty Activity Summary</h3>
-        <p>Submissions by faculty in your department. Click any bar to drill in.</p>
-        <div class="chart-wrapper" style="height:320px;">
-            <canvas id="facultyChart"></canvas>
-        </div>
-    </div>
-    <?php endif; ?>
-</div>
-<?php endif; ?>
 
-<div class="chart-card chart-card-wide">
-    <h3>Submissions Trend (Last 6 Months)</h3>
-    <p>Monthly submissions vs. fully approved count.</p>
-    <div class="chart-wrapper">
-        <canvas id="trendChart"></canvas>
+    <!-- Department detail + trend -->
+    <div class="dash-row dash-row-2">
+        <?php if ($user['role_name'] === 'HOD' && !empty($facultyBreakdown)): ?>
+        <div class="chart-card">
+            <h3>Faculty Activity Summary</h3>
+            <p>Submissions by faculty in your department. Click any bar to drill in.</p>
+            <div class="chart-wrapper">
+                <canvas id="facultyChart"></canvas>
+            </div>
+        </div>
+        <?php endif; ?>
+        <div class="chart-card">
+            <h3>Submissions Trend (Last 6 Months)</h3>
+            <p>Monthly submissions vs. fully approved count.</p>
+            <div class="chart-wrapper">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -485,6 +606,15 @@ const STATUS_VALUES = <?= json_encode($statusValues) ?>;
 const STATUS_KEYS   = <?= json_encode($statusKeys) ?>;
 const STATUS_COLORS = <?= json_encode($statusColors) ?>;
 const STATUS_BORDER = <?= json_encode($statusBorder) ?>;
+/* The five status solids, aliased by role: every chart below paints a status
+   with the same hex as that status's pill and metric card. */
+const ST = {
+    neutral: STATUS_COLORS[0],
+    info:    STATUS_COLORS[1],
+    warning: STATUS_COLORS[2],
+    success: STATUS_COLORS[3],
+    danger:  STATUS_COLORS[4]
+};
 const TYPE_LABELS   = <?= json_encode($typeLabels) ?>;
 const TYPE_VALUES   = <?= json_encode($typeValues) ?>;
 const TYPE_COLORS   = <?= json_encode(array_slice($typeColors, 0, max(1, count($typeLabels)))) ?>;
@@ -590,6 +720,19 @@ const statusChart = new Chart(document.getElementById('statusChart'), {
     }
 });
 
+/* Category-axis labels are display-only: the tooltip title and the drill
+   query both still use the full appendix name. Chart.js caps a category
+   axis at half the canvas width, so anything longer than 30 characters is
+   cut at a word boundary (and a leading "Appendix X:" prefix is dropped --
+   the card title already says "by Appendix"). */
+function shortAxisLabel(raw) {
+    const s = String(raw).replace(/^Appendix\s+[A-G]\s*:\s*/i, '');
+    if (s.length <= 30) return s;
+    const cut = s.slice(0, 30);
+    const space = cut.lastIndexOf(' ');
+    return (space > 12 ? cut.slice(0, space) : cut) + '\u2026';
+}
+
 const typeChart = new Chart(document.getElementById('typeChart'), {
     type: 'bar',
     data: {
@@ -597,8 +740,8 @@ const typeChart = new Chart(document.getElementById('typeChart'), {
         datasets: [{
             label: 'Approved',
             data: TYPE_VALUES.length ? TYPE_VALUES : [0],
-            backgroundColor: (TYPE_COLORS.length ? TYPE_COLORS : ['#6366f1']).map(c => c + 'cc'),
-            borderColor: TYPE_COLORS.length ? TYPE_COLORS : ['#6366f1'],
+            backgroundColor: (TYPE_COLORS.length ? TYPE_COLORS : ['#1f6fb5']).map(c => c + 'cc'),
+            borderColor: TYPE_COLORS.length ? TYPE_COLORS : ['#1f6fb5'],
             borderWidth: 2,
             borderRadius: 8,
             borderSkipped: false,
@@ -625,7 +768,16 @@ const typeChart = new Chart(document.getElementById('typeChart'), {
         },
         scales: {
             x: { beginAtZero: true, ticks: { stepSize: 1, precision: 0, font: { size: 12 } }, grid: { color: '#f1f5f9' } },
-            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+            y: {
+                grid: { display: false },
+                ticks: {
+                    font: { size: 11, weight: '600' },
+                    callback(value, index) {
+                        const raw = TYPE_LABELS[index];
+                        return raw === undefined ? value : shortAxisLabel(raw);
+                    }
+                }
+            }
         }
     }
 });
@@ -637,7 +789,7 @@ const deptChart = DEPT_LABELS.length ? new Chart(document.getElementById('deptCh
         datasets: [{
             label: 'Approved',
             data: DEPT_VALUES,
-            backgroundColor: DEPT_LABELS.map((_, i) => (TYPE_COLORS[i % TYPE_COLORS.length] || '#6366f1') + 'cc'),
+            backgroundColor: DEPT_LABELS.map((_, i) => (TYPE_COLORS[i % TYPE_COLORS.length] || '#1f6fb5') + 'cc'),
             borderWidth: 2,
             borderRadius: 8,
             borderSkipped: false,
@@ -660,7 +812,16 @@ const deptChart = DEPT_LABELS.length ? new Chart(document.getElementById('deptCh
         },
         scales: {
             x: { beginAtZero: true, ticks: { stepSize: 1, precision: 0, font: { size: 12 } }, grid: { color: '#f1f5f9' } },
-            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+            y: {
+                grid: { display: false },
+                ticks: {
+                    font: { size: 11, weight: '600' },
+                    callback(value, index) {
+                        const raw = DEPT_LABELS[index];
+                        return raw === undefined ? value : shortAxisLabel(raw);
+                    }
+                }
+            }
         }
     }
 }) : null;
@@ -673,24 +834,24 @@ const trendChart = new Chart(document.getElementById('trendChart'), {
             {
                 label: 'Submissions',
                 data: TREND_TOTALS.length ? TREND_TOTALS : [0],
-                borderColor: '#6366f1',
-                backgroundColor: 'rgba(99,102,241,0.12)',
+                borderColor: ST.info,
+                backgroundColor: ST.info + '1f',
                 fill: true,
                 tension: 0.35,
                 borderWidth: 2,
                 pointRadius: 4,
-                pointBackgroundColor: '#6366f1',
+                pointBackgroundColor: ST.info,
             },
             {
                 label: 'Fully Approved',
                 data: TREND_APPROVED.length ? TREND_APPROVED : [0],
-                borderColor: '#10b981',
-                backgroundColor: 'rgba(16,185,129,0.08)',
+                borderColor: ST.success,
+                backgroundColor: ST.success + '14',
                 fill: true,
                 tension: 0.35,
                 borderWidth: 2,
                 pointRadius: 4,
-                pointBackgroundColor: '#10b981',
+                pointBackgroundColor: ST.success,
             }
         ]
     },
@@ -722,10 +883,10 @@ if (facultyChartEl) {
         data: {
             labels: FACULTY_LABELS.length ? FACULTY_LABELS : ['No data yet'],
             datasets: [
-                { label: 'Approved', data: FACULTY_APPROVED.length ? FACULTY_APPROVED : [0], backgroundColor: '#10b981cc', borderColor: '#10b981', borderWidth: 2, borderRadius: 4, borderSkipped: false },
-                { label: 'HODiv Approved', data: FACULTY_HOD_APPROVED.length ? FACULTY_HOD_APPROVED : [0], backgroundColor: '#f59e0bcc', borderColor: '#f59e0b', borderWidth: 2, borderRadius: 4, borderSkipped: false },
-                { label: 'Submitted', data: FACULTY_SUBMITTED.length ? FACULTY_SUBMITTED : [0], backgroundColor: '#3b82f6cc', borderColor: '#3b82f6', borderWidth: 2, borderRadius: 4, borderSkipped: false },
-                { label: 'Draft', data: FACULTY_DRAFTS.length ? FACULTY_DRAFTS : [0], backgroundColor: '#94a3b8cc', borderColor: '#94a3b8', borderWidth: 2, borderRadius: 4, borderSkipped: false },
+                { label: 'Approved', data: FACULTY_APPROVED.length ? FACULTY_APPROVED : [0], backgroundColor: ST.success + 'cc', borderColor: ST.success, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+                { label: 'HODiv Approved', data: FACULTY_HOD_APPROVED.length ? FACULTY_HOD_APPROVED : [0], backgroundColor: ST.warning + 'cc', borderColor: ST.warning, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+                { label: 'Submitted', data: FACULTY_SUBMITTED.length ? FACULTY_SUBMITTED : [0], backgroundColor: ST.info + 'cc', borderColor: ST.info, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+                { label: 'Draft', data: FACULTY_DRAFTS.length ? FACULTY_DRAFTS : [0], backgroundColor: ST.neutral + 'cc', borderColor: ST.neutral, borderWidth: 2, borderRadius: 4, borderSkipped: false },
             ]
         },
         options: {

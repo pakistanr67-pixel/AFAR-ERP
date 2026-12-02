@@ -23,24 +23,70 @@
     --field-placeholder: #94a3b8;
     --focus-ring: 0 0 0 4px rgba(15, 76, 129, 0.14);
 
-    --brand: #0f4c81;
-    --brand-light: #1a6bb5;
-    --brand-deep: #0a3560;
-    --brand-soft: #eff6ff;
+    /* -- Brand ramps ------------------------------------------------------
+       One declaration per hue, 50 (tint) -> 900 (shade). The navy 500/600/700
+       and teal 50/500/600 steps are byte-for-byte the literals this file has
+       always painted with for --brand-light / --brand / --brand-deep and
+       --accent-soft / --accent-light / --accent, so nothing repaints: the
+       semantic tokens below simply point at the ramp instead of repeating
+       hex, and every future tint/shade has one obvious home. */
+    --navy-50:  #eff6ff;
+    --navy-100: #e0edf9;
+    --navy-200: #c2ddf4;
+    --navy-300: #96c0e8;
+    --navy-400: #5f9ad4;
+    --navy-500: #1a6bb5;
+    --navy-600: #0f4c81;
+    --navy-700: #0a3560;
+    --navy-800: #082a4b;
+    --navy-900: #051d36;
+
+    --teal-50:  #f0fdfa;
+    --teal-100: #d2f4f4;
+    --teal-200: #a6e8e8;
+    --teal-300: #6fd6d7;
+    --teal-400: #2fb5b8;
+    --teal-500: #14a3a8;
+    --teal-600: #0d7377;
+    --teal-700: #0a5c60;
+    --teal-800: #07484b;
+    --teal-900: #053436;
+
+    --brand: var(--navy-600);
+    --brand-light: var(--navy-500);
+    --brand-deep: var(--navy-700);
+    --brand-soft: var(--navy-50);
     --brand-glow: rgba(15, 76, 129, 0.08);
 
-    --accent: #0d7377;
-    --accent-light: #14a3a8;
-    --accent-soft: #f0fdfa;
+    --accent: var(--teal-600);
+    --accent-light: var(--teal-500);
+    --accent-soft: var(--teal-50);
 
+    /* -- Status roles -----------------------------------------------------
+       One declaration per status and exactly three jobs:
+         -soft  = background
+         -ink   = text on that background (>= 4.5:1)
+         (bare) = icon / border / chart fill (>= 3:1 on white AND on the
+                  dark #17203a surface)
+       Status pills, metric cards, the SLA strip and the dashboard charts all
+       read these, so a status can no longer drift into two different hexes.
+       The dark section at the end of this file re-points them only when
+       data-theme="dark" is on <html>. */
     --success: #059669;
     --success-soft: #ecfdf5;
+    --success-ink: #065f46;
     --warning: #d97706;
     --warning-soft: #fffbeb;
+    --warning-ink: #b45309;
     --danger: #dc2626;
     --danger-soft: #fef2f2;
+    --danger-ink: #b91c1c;
     --info: #2563eb;
     --info-soft: #eff6ff;
+    --info-ink: #1d4ed8;
+    --neutral: #64748b;
+    --neutral-soft: #f1f5f9;
+    --neutral-ink: #475569;
 
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -67,10 +113,10 @@
    `--danger-tint` / `--danger-strong` back two inline styles in views. */
 :root {
     color-scheme: light;
-    --brand-solid: #0f4c81;
-    --brand-solid-hover: #1a6bb5;
-    --brand-deep-solid: #0a3560;
-    --danger-solid: #dc2626;
+    --brand-solid: var(--navy-600);
+    --brand-solid-hover: var(--navy-500);
+    --brand-deep-solid: var(--navy-700);
+    --danger-solid: var(--danger);
     --danger-tint: #fff7f7;
     --danger-strong: #991b1b;
 }
@@ -179,6 +225,137 @@ a:hover { color: var(--brand-light); }
 .nav-toggle .ms-icon { font-size: 22px; }
 .nav-toggle:hover { background: var(--brand-soft); color: var(--brand-deep); border-color: rgba(15,76,129,0.15); }
 
+/* -- Navigation dropdowns (.nav-dd) ---------------------------------------
+   The Administration and account menus are native <details> elements whose
+   menu panel previously had NO styles at all: the browser's triangle marker
+   showed, and .nav-dd-menu flowed inline and pushed the navbar onto two
+   rows. These rules turn them into standard floating menus (the markup,
+   the footer.js click-outside logic and keyboard handling are unchanged). */
+.nav-dd { position: relative; }
+.nav-dd > summary { list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.nav-dd > summary::-webkit-details-marker { display: none; }
+.nav-dd > summary::marker { content: ''; }
+
+.dd-caret {
+    font-size: 10px;
+    line-height: 1;
+    opacity: 0.7;
+    transition: transform var(--transition);
+}
+.nav-dd[open] > summary .dd-caret { transform: rotate(180deg); }
+
+.nav-dd-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 260;
+    min-width: 236px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16), 0 6px 16px rgba(15, 23, 42, 0.08);
+    animation: dd-in 0.16s ease both;
+}
+.nav-dd-menu.nav-dd-right { left: auto; right: 0; }
+
+@keyframes dd-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Menu entries: the shared .nav-links a rules also match these, so the
+   menu restyles them explicitly (same specificity, declared later). */
+.nav-dd-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--surface-ink);
+    white-space: nowrap;
+}
+.nav-dd-menu a .ms-icon { font-size: 18px; color: var(--surface-muted); }
+.nav-dd-menu a:hover,
+.nav-dd-menu a:focus-visible {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    border-color: rgba(15, 76, 129, 0.12);
+}
+.nav-dd-menu a:hover .ms-icon,
+.nav-dd-menu a:focus-visible .ms-icon { color: var(--brand); }
+.nav-dd-menu a.active { background: var(--brand-soft); color: var(--brand-deep); }
+.nav-dd-menu a.active .ms-icon { color: var(--brand); }
+.nav-dd-menu a.nav-user-logout:hover,
+.nav-dd-menu a.nav-user-logout:focus-visible {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: rgba(220, 38, 38, 0.12);
+}
+.nav-dd-menu a.nav-user-logout:hover .ms-icon,
+.nav-dd-menu a.nav-user-logout:focus-visible .ms-icon { color: #dc2626; }
+
+.dd-sep { height: 1px; margin: 6px 4px; border: 0; background: var(--line-soft); }
+
+/* Account chip (avatar + name + role) that opens the user menu. */
+.nav-user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 10px 5px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: all var(--transition);
+    max-width: 210px;
+}
+.nav-user-chip:hover,
+.nav-dd[open] > .nav-user-chip {
+    background: var(--brand-soft);
+    border-color: rgba(15, 76, 129, 0.18);
+}
+.nav-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-deep-solid), var(--brand-solid));
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+.nav-user-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.1;
+}
+.nav-user-meta .nav-user-name { max-width: 118px; padding: 0; border-radius: 4px; font-size: 12.5px; }
+.nav-user-meta .role-pill { padding: 1px 7px; font-size: 10px; }
+
+/* Account menu header: identity repeated inside the panel. */
+.dd-head { display: flex; flex-direction: column; gap: 4px; padding: 6px 10px 8px; min-width: 0; }
+.dd-head-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--surface-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dd-head-sub { font-size: 11.5px; color: var(--surface-muted); }
+
 /* Skip link: off-screen until keyboard-focused, then drops over the nav.
    (Was completely unstyled, so it rendered as a permanent visible row.) */
 .skip-link {
@@ -205,9 +382,9 @@ a:hover { color: var(--brand-light); }
 /* Medium desktop widths: collapse the primary nav to icon-only so its items
    can never overflow into the user cluster (they had no shrink room and
    `overflow: visible` let them collide). Labels stay in the accessibility
-   tree and in the native tooltip. Full labels return above 1080px; the
-   hamburger takes over below 768px. */
-@media (max-width: 1080px) and (min-width: 769px) {
+   tree and in the native tooltip. Full labels return above 1400px (7 labelled
+   items + the user cluster need ~1390px); the hamburger takes over below 768px. */
+@media (max-width: 1400px) and (min-width: 769px) {
     .nav-links .nav-label {
         position: absolute;
         width: 1px;
@@ -1276,6 +1453,7 @@ tbody tr:last-child td { border-bottom: none; }
         display: none;
         width: 100%;
         flex-direction: column;
+        align-items: stretch;
         gap: 4px;
         padding-top: 8px;
         border-top: 1px solid rgba(255,255,255,0.1);
@@ -1285,12 +1463,32 @@ tbody tr:last-child td { border-bottom: none; }
 
     .nav-links a { padding: 10px 14px; border-radius: var(--radius-sm); }
 
+    /* Dropdown menus become in-flow sections of the mobile drawer instead
+       of floating panels (same <details>, same links). */
+    .nav-dd { width: 100%; }
+    .nav-dd > summary { width: 100%; }
+    .nav-dd-menu,
+    .nav-dd-menu.nav-dd-right {
+        position: static;
+        min-width: 0;
+        margin-top: 4px;
+        padding: 4px 0 2px 14px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        animation: none;
+    }
+    .nav-dd-menu a { background: var(--line-soft); margin-bottom: 4px; }
+    .dd-head { display: none; }
+
     .nav-user {
-        margin-left: 0;
-        width: 100%;
-        justify-content: flex-start;
-        padding-top: 8px;
-        border-top: 1px solid rgba(255,255,255,0.1);
+        margin-left: auto;
+        width: auto;
+        justify-content: flex-end;
+        padding-top: 0;
+        border-top: none;
+        gap: 6px;
     }
 
     .nav-user-divider { display: none; }
@@ -1319,6 +1517,14 @@ tbody tr:last-child td { border-bottom: none; }
     }
 
     .hero-actions .btn { justify-content: center; }
+}
+
+/* Narrow phones: the account chip collapses to its avatar so the top bar
+   (brand + hamburger + theme + notifications + account) never wraps. */
+@media (max-width: 560px) {
+    .nav-user-meta { display: none; }
+    .nav-user-chip { padding: 5px 8px; gap: 6px; }
+    .nav-user-chip .dd-caret { display: none; }
 }
 
 /* â”€â”€ Form Components (Appendix / Technical) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -2120,6 +2326,7 @@ tbody tr:last-child td { border-bottom: none; }
 .role-pill-dean { background: rgba(236,72,153,0.1); color: #db2777; }
 .role-pill-hr { background: rgba(20,184,166,0.1); color: #0d9488; }
 .role-pill-superadmin { background: rgba(239,68,68,0.1); color: #dc2626; }
+.role-pill-secretary { background: rgba(139,92,246,0.1); color: #7c3aed; }
 
 /* â”€â”€ Status Pills â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .status-pill {
@@ -2895,6 +3102,13 @@ tr.afar-total-row td {
     --danger-strong: #fca5a5;
     --info: #60a5fa;
     --info-soft: #12294a;
+    --info-ink: #93c5fd;
+    --neutral: #94a3b8;
+    --neutral-soft: #22304c;
+    --neutral-ink: #cbd5e1;
+    --success-ink: #34d399;
+    --warning-ink: #fbbf24;
+    --danger-ink: #f87171;
 
     /* -- Elevation: shadows must read on a dark page -- */
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -2926,6 +3140,38 @@ tr.afar-total-row td {
 :root[data-theme='dark'] .nav-user-logout:hover { color: #fecaca; background: var(--danger-soft); border-color: rgba(248, 113, 113, 0.28); }
 :root[data-theme='dark'] .nav-toggle { background: var(--surface); }
 :root[data-theme='dark'] .nav-toggle:hover { border-color: rgba(96, 165, 250, 0.30); }
+:root[data-theme='dark'] .nav-dd-menu {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 6px 16px rgba(0, 0, 0, 0.40);
+}
+:root[data-theme='dark'] .nav-dd-menu a:hover,
+:root[data-theme='dark'] .nav-dd-menu a:focus-visible,
+:root[data-theme='dark'] .nav-dd-menu a.active {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    border-color: rgba(96, 165, 250, 0.25);
+}
+:root[data-theme='dark'] .nav-dd-menu a:hover .ms-icon,
+:root[data-theme='dark'] .nav-dd-menu a:focus-visible .ms-icon,
+:root[data-theme='dark'] .nav-dd-menu a.active .ms-icon { color: #93c5fd; }
+:root[data-theme='dark'] .nav-dd-menu a.nav-user-logout:hover,
+:root[data-theme='dark'] .nav-dd-menu a.nav-user-logout:focus-visible {
+    color: #fecaca;
+    background: var(--danger-soft);
+    border-color: rgba(248, 113, 113, 0.28);
+}
+:root[data-theme='dark'] .nav-dd-menu a.nav-user-logout:hover .ms-icon,
+:root[data-theme='dark'] .nav-dd-menu a.nav-user-logout:focus-visible .ms-icon { color: #f87171; }
+:root[data-theme='dark'] .dd-sep { background: var(--line-soft); }
+:root[data-theme='dark'] .nav-user-chip { background: var(--surface); border-color: var(--line); }
+:root[data-theme='dark'] .nav-user-chip:hover,
+:root[data-theme='dark'] .nav-dd[open] > .nav-user-chip {
+    background: var(--brand-soft);
+    border-color: rgba(96, 165, 250, 0.30);
+}
+:root[data-theme='dark'] .dd-head-name { color: var(--surface-ink); }
+:root[data-theme='dark'] .dd-head-sub { color: var(--surface-muted); }
 
 /* -- Buttons ------------------------------------------------------------- */
 :root[data-theme='dark'] .btn.danger:hover { background: #991b1b; }
@@ -3006,6 +3252,7 @@ tr.afar-total-row td {
 :root[data-theme='dark'] .role-pill-dean { color: #f472b6; }
 :root[data-theme='dark'] .role-pill-hr { color: #2dd4bf; }
 :root[data-theme='dark'] .role-pill-superadmin { color: #f87171; }
+:root[data-theme='dark'] .role-pill-secretary { color: #a78bfa; }
 
 :root[data-theme='dark'] .status-draft { background: #22304c; color: #cbd5e1; }
 :root[data-theme='dark'] .status-submitted { background: var(--info-soft); color: #93c5fd; }
@@ -3031,3 +3278,157 @@ tr.afar-total-row td {
 :root[data-theme='dark'] .scoring-final.over-cap .scoring-final-value { color: var(--warning); }
 :root[data-theme='dark'] .rd-group-total.over span:last-child,
 :root[data-theme='dark'] .scoring-section-total.over { color: var(--warning); }
+/* -- Quick-access demo login (login page, admin-toggleable) --------------- */
+.quick-login {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+}
+.quick-login__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--surface-muted);
+    margin-bottom: 12px;
+}
+.quick-login__head small { font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 0.85; }
+.quick-login__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+    gap: 8px;
+}
+.quick-login__form { display: contents; }
+.quick-login__btn {
+    width: 100%;
+    padding: 9px 6px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--surface-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.12s ease;
+}
+.quick-login__btn:hover {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand);
+}
+.quick-login__btn:active { transform: translateY(1px); }
+.quick-login__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.quick-login__role { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* -- Settings page (Administration > Settings) ---------------------------- */
+.settings-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--line-soft);
+}
+.settings-row__text { flex: 1 1 320px; min-width: 0; }
+.settings-row__text strong { display: block; font-size: 15px; color: var(--surface-ink); margin-bottom: 6px; }
+.settings-row__text p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; }
+.settings-row__control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+    padding-top: 2px;
+}
+
+/* Accessible iOS-style switch used by the settings toggles. */
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.switch-track {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: #94a3b8;
+    transition: background var(--transition);
+    flex: 0 0 auto;
+}
+.switch-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+    transition: transform var(--transition);
+}
+.switch input:checked + .switch-track { background: var(--brand); }
+.switch input:checked + .switch-track::after { transform: translateX(20px); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--brand); outline-offset: 2px; }
+.switch-label { font-size: 13.5px; font-weight: 600; color: var(--surface-muted); }
+.switch input:checked ~ .switch-label { color: var(--brand); }
+
+:root[data-theme='dark'] .settings-row { background: var(--line-soft); }
+:root[data-theme='dark'] .quick-login__btn { background: var(--surface); color: var(--surface-ink); }
+:root[data-theme='dark'] .quick-login__btn:hover { background: var(--brand-soft); color: var(--brand-light); border-color: var(--brand-light); }
+:root[data-theme='dark'] .switch-track { background: #475569; }
+
+/* -- Global accessibility & standards polish ------------------------------ */
+/* Visible keyboard focus everywhere (buttons, links, cards, table rows). */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Text selection uses the brand palette instead of the OS default. */
+::selection {
+    background: rgba(15, 76, 129, 0.22);
+    color: inherit;
+}
+:root[data-theme='dark'] ::selection {
+    background: rgba(96, 165, 250, 0.3);
+    color: inherit;
+}
+
+/* Anchor targets clear the sticky nav bar. */
+:target { scroll-margin-top: 88px; }
+
+/* Respect the OS "reduce motion" preference: no transforms/animations. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Print: drop chrome, expand tables, keep ink dark on white. */
+@media print {
+    .nav-bar, .login-theme-toggle, .nav-theme-btn, .form-actions-bar,
+    .breadcrumbs, .hero-actions, .quick-login, .btn, .pagination { display: none !important; }
+    body { background: #ffffff !important; color: #000000 !important; }
+    .card, .page-hero, table { box-shadow: none !important; border-color: #cbd5e1 !important; }
+    .table-scroll, .table-wrap { overflow: visible !important; }
+    a { color: #000000 !important; text-decoration: underline; }
+    @page { margin: 14mm; }
+}
